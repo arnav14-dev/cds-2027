@@ -1,0 +1,3 @@
+{ "name": "CDS I 2027 Tracker", "short_name": "CDS 2027", "start_url": "tracker.html", "display": "standalone",
+  "background_color": "#f7f7f5", "theme_color": "#2f5d50",
+  "icons": [{ "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }] }

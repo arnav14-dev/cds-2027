@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+<rect width="400" height="240" fill="#e8f4fa"/>
+<g fill="#bfe3f5" fill-opacity=".45" stroke="#60a5fa" stroke-width="2.5"><circle cx="118" cy="122" r="46"/><circle cx="206" cy="78" r="28"/><circle cx="186" cy="176" r="18"/></g>
+<g stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"><path d="M92 104a32 32 0 0 1 22-18"/><path d="M190 66a18 18 0 0 1 12-8" stroke-width="3.5"/><path d="M176 168a10 10 0 0 1 7-5" stroke-width="2.5"/></g>
+<g stroke="#60a5fa" stroke-width="3" stroke-linecap="round"><path d="M290 88v-14M290 132v14M268 110h-14M312 110h14M274 94l-10-10M306 126l10 10M306 94l10-10M274 126l-10 10"/></g>
+<g fill="#60a5fa"><circle cx="252" cy="80" r="3"/><circle cx="330" cy="86" r="2.5"/><circle cx="326" cy="140" r="3"/><circle cx="256" cy="142" r="2.5"/></g>
+<rect x="323" y="156" width="14" height="9" rx="2" fill="#334155"/>
+<circle cx="330" cy="192" r="27" fill="#fff" stroke="#334155" stroke-width="4.5"/>
+<path d="M330 192V172" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/><circle cx="330" cy="192" r="3.5" fill="#334155"/>
+<text x="330" y="210" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#334155">1 s</text>
+</svg>

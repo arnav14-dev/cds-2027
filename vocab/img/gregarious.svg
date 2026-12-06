@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+<rect width="400" height="240" fill="#fdf4e3"/>
+<g stroke="#e5c07b" stroke-width="2" stroke-dasharray="5 5"><path d="M200 125L90 70M200 125L310 70M200 125L70 170M200 125L330 175M200 125L150 205M200 125L255 208"/></g>
+<g stroke="#1f2937" stroke-width="2.5" fill="none" stroke-linecap="round">
+<circle cx="90" cy="70" r="22" fill="#fca5a5" stroke="none"/><path d="M82 75q8 8 16 0"/>
+<circle cx="310" cy="70" r="22" fill="#93c5fd" stroke="none"/><path d="M302 75q8 8 16 0"/>
+<circle cx="70" cy="170" r="22" fill="#86efac" stroke="none"/><path d="M62 175q8 8 16 0"/>
+<circle cx="330" cy="175" r="22" fill="#c4b5fd" stroke="none"/><path d="M322 180q8 8 16 0"/>
+<circle cx="150" cy="205" r="22" fill="#fdba74" stroke="none"/><path d="M142 210q8 8 16 0"/>
+<circle cx="255" cy="208" r="22" fill="#5eead4" stroke="none"/><path d="M247 213q8 8 16 0"/>
+</g>
+<g fill="#1f2937"><circle cx="83" cy="65" r="2.5"/><circle cx="97" cy="65" r="2.5"/><circle cx="303" cy="65" r="2.5"/><circle cx="317" cy="65" r="2.5"/><circle cx="63" cy="165" r="2.5"/><circle cx="77" cy="165" r="2.5"/><circle cx="323" cy="170" r="2.5"/><circle cx="337" cy="170" r="2.5"/><circle cx="143" cy="200" r="2.5"/><circle cx="157" cy="200" r="2.5"/><circle cx="248" cy="203" r="2.5"/><circle cx="262" cy="203" r="2.5"/></g>
+<circle cx="200" cy="125" r="40" fill="#fbbf24"/>
+<circle cx="187" cy="115" r="4.5" fill="#1f2937"/><circle cx="213" cy="115" r="4.5" fill="#1f2937"/>
+<path d="M180 133q20 22 40 0Z" fill="#1f2937"/><path d="M188 140q12 7 24 0" fill="#ef4444"/>
+<rect x="226" y="36" width="70" height="28" rx="14" fill="#fff" stroke="#e5c07b"/><path d="M236 62l-8 12 18-10Z" fill="#fff"/>
+<text x="261" y="55" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#1f2937">haha!</text>
+<rect x="114" y="18" width="44" height="24" rx="12" fill="#fff" stroke="#e5c07b"/>
+<text x="136" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1f2937">hi!</text>
+<rect x="18" y="112" width="58" height="24" rx="12" fill="#fff" stroke="#e5c07b"/>
+<text x="47" y="129" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#1f2937">tea?</text>
+</svg>

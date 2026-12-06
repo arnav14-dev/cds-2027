@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDS I 2027 Tracker</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2f5d50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CDS 2027">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f1f1ee; --border: #e4e3df; --border-strong: #cfcdc7;
+  --text: #1d1c1a; --muted: #67645e; --faint: #8f8b84;
+  --accent: #2f5d50; --accent-soft: #e3eee9; --accent-text: #ffffff;
+  --ok: #1f7a4d; --ok-soft: #e2f3ea; --warn: #a15c07; --warn-soft: #fbefdc; --bad: #b42318; --bad-soft: #fbe6e4;
+  --c-m: #2457c5; --c-g: #a5560b; --c-s: #18794e; --c-e: #6d3fc0; --c-c: #0e6f7c; --c-t: #b42318; --c-r: #5f5b55;
+  --radius: 10px; --shadow: 0 1px 2px rgba(20, 20, 15, .05), 0 4px 16px rgba(20, 20, 15, .05);
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1c1c1a; --surface-2: #242421; --border: #302f2c; --border-strong: #45433f;
+    --text: #ecebe7; --muted: #a8a49c; --faint: #7c7870;
+    --accent: #6fb8a0; --accent-soft: #1f3530; --accent-text: #0f1a17;
+    --ok: #5cc98f; --ok-soft: #173326; --warn: #e3a24a; --warn-soft: #362712; --bad: #f0857a; --bad-soft: #3a1a17;
+    --c-m: #7fa6f5; --c-g: #e0a05a; --c-s: #63c494; --c-e: #b597f0; --c-c: #5cc3cf; --c-t: #f0857a; --c-r: #b1ada5;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1c1c1a; --surface-2: #242421; --border: #302f2c; --border-strong: #45433f;
+  --text: #ecebe7; --muted: #a8a49c; --faint: #7c7870;
+  --accent: #6fb8a0; --accent-soft: #1f3530; --accent-text: #0f1a17;
+  --ok: #5cc98f; --ok-soft: #173326; --warn: #e3a24a; --warn-soft: #362712; --bad: #f0857a; --bad-soft: #3a1a17;
+  --c-m: #7fa6f5; --c-g: #e0a05a; --c-s: #63c494; --c-e: #b597f0; --c-c: #5cc3cf; --c-t: #f0857a; --c-r: #b1ada5;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- shell ---------- */
+.app { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--border); padding: 20px 14px; display: flex; flex-direction: column; gap: 18px; }
+.brand { padding: 4px 10px; }
+.brand b { display: block; font-size: 18px; letter-spacing: -.01em; }
+.brand span { color: var(--muted); font-size: 13.5px; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-weight: 500; }
+.nav a:hover { background: var(--surface-2); }
+.nav a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav a small { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.side-block { border-top: 1px solid var(--border); padding: 14px 10px 0; display: grid; gap: 10px; }
+.count-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--muted); }
+.count-row b { font-family: var(--mono); font-size: 20px; color: var(--text); }
+.count-row.hot b { color: var(--bad); }
+.side-actions { margin-top: auto; display: grid; gap: 8px; padding: 0 4px; }
+.main { padding: 28px 40px 80px; min-width: 0; }
+
+/* ---------- common ---------- */
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.page-head h1 { font-size: 28px; letter-spacing: -.015em; }
+.page-head p { margin: 4px 0 0; color: var(--muted); }
+.crumbs { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+.grid { display: grid; gap: 18px; }
+.cols-2 { grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.card-h h2, .card-h h3 { font-size: 16.5px; }
+.card-h .sub { color: var(--muted); font-size: 14px; }
+.card-b { padding: 16px 18px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.stat { padding: 16px 18px; }
+.stat .k { color: var(--muted); font-size: 13.5px; font-weight: 500; }
+.stat .v { font-family: var(--mono); font-size: 28px; font-weight: 600; margin-top: 2px; letter-spacing: -.02em; }
+.stat .v small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.stat .d { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border-strong); background: var(--surface); padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text); white-space: nowrap; }
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+.btn.ghost:hover { color: var(--text); background: var(--surface-2); }
+.btn.sm { padding: 3px 9px; font-size: 13px; }
+.btn.block { width: 100%; }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.acc { background: var(--accent-soft); color: var(--accent); }
+.tag { display: inline-block; min-width: 64px; text-align: center; padding: 1px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #fff; }
+.k-M { background: var(--c-m); } .k-G { background: var(--c-g); } .k-S { background: var(--c-s); } .k-E { background: var(--c-e); } .k-C { background: var(--c-c); } .k-T { background: var(--c-t); } .k-R { background: var(--c-r); }
+:root[data-theme="dark"] .tag, :root:not([data-theme="light"]) .tag { color: #fff; }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.empty { padding: 28px 18px; text-align: center; color: var(--muted); }
+.note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; }
+.note .when { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+kbd, code { font-family: var(--mono); font-size: 13px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+
+/* ---------- tasks ---------- */
+.tasks { list-style: none; margin: 0; padding: 0; }
+.task { display: grid; grid-template-columns: 22px 72px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 11px 18px; border-bottom: 1px solid var(--border); }
+.task:last-child { border-bottom: 0; }
+.task input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.task .t { min-width: 0; }
+.task.done .t { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--border-strong); }
+.task .min { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+/* ---------- tables ---------- */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); white-space: nowrap; }
+td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+tr.now td { background: var(--accent-soft); }
+.cell-btn { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 0; color: var(--text); font-size: 14.5px; line-height: 1.45; }
+.cell-btn:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.cell-btn .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--border-strong); }
+.cell-btn .dot.l { background: var(--warn); } .cell-btn .dot.d { background: var(--ok); }
+
+/* ---------- phase sections ---------- */
+.phase { margin-bottom: 26px; }
+.phase-h { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 16px 18px; }
+.phase-n { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; }
+.phase-h h2 { font-size: 20px; }
+.phase-h p { margin: 4px 0 0; color: var(--muted); }
+
+/* ---------- modules ---------- */
+.mods { display: grid; gap: 10px; }
+.mod { display: grid; grid-template-columns: 4px minmax(0, 1fr); gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.mod .stripe { border-radius: 4px; }
+.mod .name { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.mod .topic { margin: 2px 0 8px; font-size: 15px; }
+
+/* ---------- drawer ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(15, 15, 12, .35); opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 40; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(720px, 100vw); background: var(--surface); border-left: 1px solid var(--border); box-shadow: -8px 0 30px rgba(0, 0, 0, .12); transform: translateX(102%); transition: transform .2s ease; z-index: 50; display: flex; flex-direction: column; }
+.drawer.on { transform: none; }
+.drawer-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.drawer-h h2 { font-size: 21px; }
+.drawer-b { padding: 18px 22px 40px; overflow-y: auto; display: grid; gap: 18px; align-content: start; }
+.step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+.step > .no { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.step h3 { font-size: 16.5px; margin: 3px 0 8px; }
+.opt { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; margin-bottom: 10px; }
+.opt .lbl { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 600; }
+.code { font-family: var(--mono); font-size: 13.5px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; white-space: pre-wrap; word-break: break-word; }
+.code.big { max-height: 220px; overflow: auto; font-size: 12.5px; line-height: 1.5; }
+ul.clean { margin: 0; padding-left: 20px; }
+ul.clean li { margin: 3px 0; }
+.seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 4px 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--border-strong); }
+.seg button.on { background: var(--accent); color: var(--accent-text); }
+
+/* answer sheet */
+.sheet-sec { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 10px 0 6px; }
+.sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.q { display: flex; align-items: center; gap: 4px; border: 1px solid var(--border); border-radius: 8px; padding: 4px 6px; }
+.q .qn { font-family: var(--mono); font-size: 12px; color: var(--muted); width: 28px; }
+.q button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); font-size: 12px; font-weight: 700; padding: 0; color: var(--muted); }
+.q button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.timer { font-family: var(--mono); font-size: 26px; font-weight: 600; }
+
+/* chart */
+.chart svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+
+/* syllabus */
+.syl-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 18px; border-bottom: 1px solid var(--border); }
+.syl-row:last-child { border-bottom: 0; }
+
+/* ---------- vocabulary ---------- */
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.vcard { overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: border-color .12s, transform .12s; }
+.vcard:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.vcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vimg { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.vimg.big { border: 1px solid var(--border); border-radius: 10px; }
+.vimg.ph { display: grid; place-items: center; font-size: 48px; }
+.vimg.ph b { font-size: 26px; color: var(--muted); }
+.vc-b { padding: 12px 16px 14px; display: grid; gap: 6px; flex: 1; align-content: start; }
+.vc-b p { margin: 0; }
+.vc-h { display: flex; align-items: baseline; gap: 8px; }
+.vc-h h3 { font-size: 20px; letter-spacing: -.01em; }
+.vc-h .vsay { margin-left: auto; align-self: center; }
+.vhi { color: var(--muted); font-size: 15px; }
+.vtrick { font-size: 14px; color: var(--muted); }
+.vtrick b { color: var(--accent); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
+.vc-f { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+.vadd { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(200px, 2fr) auto; gap: 8px; }
+.vadd input, .vbar input { font: inherit; padding: 7px 11px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); min-width: 0; }
+.vpend { margin-top: 14px; display: grid; gap: 8px; justify-items: start; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 6px 3px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); font-size: 14px; font-weight: 600; }
+.chip i { font-weight: 400; color: var(--muted); font-style: normal; }
+.chip button { border: 0; background: transparent; color: var(--muted); padding: 0 4px; }
+.vbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.vbar input { flex: 1 1 260px; max-width: 420px; }
+.vmean { font-size: 19px; font-weight: 600; line-height: 1.4; }
+.vchips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+.vchips .small { width: 62px; }
+.vq { display: grid; gap: 6px; }
+.vq .btn { justify-content: flex-start; white-space: normal; text-align: left; }
+.btn.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.btn.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.btn.bad { border-color: var(--bad); color: var(--bad); }
+.btn.lg { padding: 10px 20px; font-size: 15.5px; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.btn kbd { font-size: 11px; padding: 0 5px; background: transparent; border-color: currentColor; opacity: .7; }
+.flash { text-align: center; padding: 22px 10px 4px; }
+.flash .fw { font-size: 40px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.rv { justify-content: center; }
+.center { text-align: center; }
+.m0 { margin: 0; }
+
+/* ---------- collapsible sidebar ---------- */
+.app { transition: grid-template-columns .18s ease; }
+.side-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.icbtn { border: 0; background: transparent; color: var(--muted); width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+.icbtn:hover { background: var(--surface-2); color: var(--text); }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav a { justify-content: flex-start; gap: 10px; }
+.nav a .lbl { flex: 1; }
+.nav a .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); display: none; }
+@media (min-width: 901px) {
+  .app.collapsed { grid-template-columns: 64px minmax(0, 1fr); }
+  .collapsed .side { padding: 16px 10px; align-items: stretch; }
+  .collapsed .brand, .collapsed .nav .lbl, .collapsed .nav small, .collapsed .side-block, .collapsed .side-actions .lbl { display: none; }
+  .collapsed .side-top { justify-content: center; }
+  .collapsed .nav a { justify-content: center; padding: 9px 0; position: relative; }
+  .collapsed .nav a .dot { display: block; position: absolute; top: 6px; right: 8px; }
+  .collapsed .side-actions { padding: 0; }
+  .collapsed .side-actions .btn { padding: 8px 0; }
+  .collapsed #sideBtn .ic { transform: rotate(180deg); }
+  .collapsed .nav-sub, .collapsed .caret { display: none; }
+}
+
+/* ---------- notes: folder tree in the sidebar, folder pages, reader ---------- */
+.nav-row { position: relative; }
+.nav-row > a { padding-right: 38px; }
+.caret { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--muted); width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; }
+.caret:hover { background: var(--surface-2); color: var(--text); }
+.caret .ic { width: 15px; height: 15px; transition: transform .15s; }
+.nav-row.shut .caret .ic { transform: rotate(-90deg); }
+.nav-sub { display: flex; flex-direction: column; gap: 2px; position: relative; }
+.nav-sub::before { content: ""; position: absolute; left: 19px; top: 2px; bottom: 2px; width: 1px; background: var(--border); }
+.nav-sub.shut { display: none; }
+.nav .nav-sub a { padding: 6px 10px 6px 34px; font-size: 15px; }
+.nav .nav-sub a .ic { width: 16px; height: 16px; }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--accent); text-decoration: underline; }
+.folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.folder { padding: 18px; text-decoration: none; color: var(--text); display: grid; gap: 6px; align-content: start; transition: border-color .12s, transform .12s; }
+.folder:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.folder .fi { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 4px; }
+.folder .fi .ic { width: 22px; height: 22px; }
+.folder h3 { font-size: 18px; }
+.file-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.file-row:last-child { border-bottom: 0; }
+.file-row .fi { width: 36px; height: 36px; border-radius: 8px; background: var(--surface-2); color: var(--muted); display: grid; place-items: center; }
+.file-row h3 { font-size: 16.5px; } .file-row h3 a { color: var(--text); text-decoration: none; } .file-row h3 a:hover { color: var(--accent); }
+.file-row .meta { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.reader { overflow: hidden; }
+.reader iframe { display: block; width: 100%; height: calc(100vh - 220px); min-height: 560px; border: 0; background: #fff; }
+
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; opacity: 0; transition: .18s; z-index: 60; pointer-events: none; }
+.toast.on { opacity: 1; transform: translateX(-50%); }
+
+@media (max-width: 1200px) { .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; align-items: center; padding: 12px 16px; gap: 10px; }
+  .nav { flex-direction: row; overflow-x: auto; width: 100%; }
+  .nav a small { display: none; }
+  .side-block, .side-actions { display: none; }
+  .main { padding: 18px 16px 60px; }
+  #sideBtn { display: none; }
+  .side-top { width: 100%; }
+  .vadd { grid-template-columns: minmax(0, 1fr); }
+  .vgrid { grid-template-columns: minmax(0, 1fr); }
+  .nav-sub, .caret { display: none; }
+  .nav-row > a { padding-right: 10px; }
+  .file-row { grid-template-columns: minmax(0, 1fr); }
+  .file-row .fi { display: none; }
+  .cols-3, .cols-4 { grid-template-columns: minmax(0, 1fr); }
+  .task { grid-template-columns: 22px minmax(0, 1fr) auto; padding: 11px 14px; }
+  .task .tag, .task .min { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="side-top"><div class="brand"><b>CDS I 2027</b><span>IMA · INA · AFA preparation</span></div><button class="icbtn" id="sideBtn" title="Collapse the sidebar  [" aria-label="Collapse the sidebar"></button></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-block" id="countdown"></div>
+    <div class="side-actions">
+      <button class="btn primary block" id="syncBtn" title="Sync with Claude: copy your ticks, statuses and new words so Claude can update the plan"></button>
+      <button class="btn ghost block" id="themeBtn" title="Switch theme"></button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"><div class="drawer-h"><div id="dTitle"></div><button class="btn ghost" id="dClose" aria-label="Close">✕</button></div><div class="drawer-b" id="dBody"></div></aside>
+<div class="toast" id="toast"></div>
+
+<script src="data/plan.js"></script>
+<script src="data/progress.js"></script>
+<script src="data/vocab.js"></script>
+<script src="data/notes.js"></script>
+<script>
+"use strict";
+const P = window.CDS_PLAN, G = window.CDS_PROGRESS || { tests: [], ready: {}, modules: {}, weak: [], notes: [], planChanges: [] };
+
+/* ---------- utils ---------- */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const pad = (n) => String(n).padStart(2, "0");
+const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, k) => { const d = parse(s); d.setDate(d.getDate() + k); return iso(d); };
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const DOW = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const nice = (s) => { const d = parse(s); return `${DOW[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; };
+const longDate = (s) => { const d = parse(s); return `${DOW[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`; };
+const range = (a, b) => `${parse(a).getDate()} ${MON[parse(a).getMonth()].slice(0, 3)} – ${parse(b).getDate()} ${MON[parse(b).getMonth()].slice(0, 3)}`;
+const TODAY = iso(new Date());
+const weekOf = (s) => P.weeks.find((w) => s >= w.start && s <= w.end);
+const W = (n) => P.weeks.find((w) => w.n === n);
+const T = (id) => P.tests.find((t) => t.id === id);
+const R = (id) => (G.tests || []).find((r) => r.id === id);
+const SUBJ = { m: { name: "Maths", kind: "M" }, g: { name: "GK", kind: "G" }, sci: { name: "Science", kind: "S" }, e: { name: "English", kind: "E" } };
+const KIND = { M: "Maths", G: "GK", S: "Science", E: "English", C: "News", T: "Test", R: "Review" };
+const PAPER = { maths: "Elementary Maths", gk: "General Knowledge", eng: "English" };
+const FULL = { maths: 100, gk: 120, eng: 120 };
+
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
+async function copy(text, msg = "Copied. Paste it to Claude.") {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (_) {} ta.remove(); }
+  toast(msg);
+}
+
+/* ---------- local state (your ticks; Claude reads them through "Sync with Claude") ---------- */
+const KEY = "cds2027-v2";
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; }
+if (!S.migrated) { try { const old = JSON.parse(localStorage.getItem("cds2027-tracker-v1")) || {}; S.done = { ...(old.done || {}), ...(S.done || {}) }; S.holiday = { ...(old.holiday || {}), ...(S.holiday || {}) }; if (old.applied) S.applied = true; } catch (e) {} S.migrated = true; }
+for (const k of ["done", "holiday", "mod", "syl", "ans", "timer", "vocab"]) S[k] = S[k] || {};
+S.myWords = S.myWords || [];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- vocabulary: words from data/vocab.js, review boxes in this browser ---------- */
+const V = window.CDS_VOCAB || { words: [] };
+const VW = () => V.words || [];
+const vkey = (w) => String(w).trim().toLowerCase();
+const VINT = [0, 1, 2, 4, 7, 15, 30]; // days until the next review, by box (box 5+ = mastered)
+// words Claude has now added drop out of the "waiting" list
+S.myWords = S.myWords.filter((p) => !VW().some((x) => vkey(x.w) === vkey(p.w)));
+const vrec = (w) => S.vocab[vkey(w)];
+const vStatus = (w) => { const r = vrec(w); return !r ? "new" : r.box >= 5 ? "mastered" : "learning"; };
+const vDue = (w) => { const r = vrec(w); return !r || r.due <= TODAY; };
+const vDueList = () => VW().filter((x) => vDue(x.w));
+function vGrade(w, knew) {
+  const r = S.vocab[vkey(w)] || { box: 0, lapses: 0 };
+  if (knew) r.box = Math.min(r.box + 1, 6); else { r.box = 1; r.lapses = (r.lapses || 0) + 1; }
+  r.due = addDays(TODAY, knew ? VINT[r.box] : 1); r.last = TODAY;
+  S.vocab[vkey(w)] = r; save();
+}
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const hl = (sentence, w) => { const stem = w.length > 5 ? w.slice(0, -2) : w; return esc(sentence).replace(new RegExp(`\\b(${reEsc(esc(stem))}\\w*)`, "gi"), "<b>$1</b>"); };
+const vImg = (x, cls = "") => x.img ? `<img class="vimg ${cls}" src="${esc(x.img)}" alt="${esc(x.picture || x.w)}" loading="lazy">` : `<div class="vimg ph ${cls}">${x.scene ? `<span>${esc(x.scene)}</span>` : `<b>${esc(x.w)}</b>`}</div>`;
+function say(w) { try { const u = new SpeechSynthesisUtterance(w); u.lang = "en-IN"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+
+/* ---------- icons ---------- */
+const ICON = {
+  today: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+  plan: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  tests: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 13l2 2 4-4"/>',
+  vocab: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  progress: '<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>',
+  syllabus: '<path d="M9 11l3 3 9-10M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  resources: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  how: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+  sync: '<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5"/>',
+  theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>',
+  side: '<path d="M15 18l-6-6 6-6"/>',
+  notes: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  caret: '<path d="M6 9l6 6 6-6"/>',
+};
+const ic = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+save();
+
+/* ---------- daily tasks: [kind, minutes, text, action] ---------- */
+const vocab = ["E", 20, "Vocab: 10 new words, and revise the last three days' words"];
+const PIB = { link: "https://pib.gov.in/" };
+function buildDay(w, dow) {
+  const { n, m, g, e, sci } = w;
+  if (dow === 1) return [["M", 60, `Learn: ${m}. Concept first, then 15 worked examples`, { learn: "m" }], ["G", 40, `Read and make a one-page note: ${g}`, { learn: "g" }], vocab];
+  if (dow === 2) return [["M", 60, `Practise: ${m}. 25 questions; log every mistake`, { practice: "m" }], ["G", 40, `Continue: ${g}`, { learn: "g" }], vocab];
+  if (dow === 3) return [["M", 60, `Learn the next part: ${m}`, { learn: "m" }], ["E", 40, `Grammar: ${e}`, { learn: "e" }], vocab];
+  if (dow === 4) return [["M", 60, `Practise: 25 more questions on ${m}`, { practice: "m" }], ["G", 40, `Finish the note: ${g}`, { learn: "g" }], vocab];
+  if (dow === 5) return [["M", 50, "Past-paper questions on this week's Maths topic", { practice: "m" }], ["C", 50, "Revise the week's GK notes and this week's current affairs", PIB], vocab];
+  if (dow === 6) {
+    if (n === 11) return [["T", 120, "CDS I 2026 English paper: timed, 2 hours", { test: "cds1-2026" }], ["T", 120, "CDS I 2026 GK paper: timed, 2 hours", { test: "cds1-2026" }], ["R", 60, "Enter your answers in the answer sheet and send them to Claude", { test: "cds1-2026" }], ["S", 60, `Science: ${sci}`, { learn: "sci" }]];
+    return [["M", 150, `Close the gaps in ${m}, then 40 mixed questions, timed`, { practice: "m" }], ["G", 120, `Past-paper questions on: ${g}`, { practice: "g" }], ["E", 60, `Practise ${e}, plus 1 comprehension and 1 PQRS set`, { practice: "e" }], ["C", 30, "The week's news: defence, appointments, awards, sports, summits", PIB]];
+  }
+  const sync = ["R", 30, "Plan next week with Claude: press “Sync with Claude” and paste it", { sync: true }];
+  if (n === 3) return [["T", 60, "Refresher test (60 questions, 60 min)", { test: "refresher" }], ["R", 60, "Error analysis: every wrong answer, and why"], ["M", 90, "Re-do the wrong Maths questions; revise formulas"], ["S", 90, `Science: ${sci}`, { learn: "sci" }], ["E", 30, "Revise the week's words"], sync];
+  if (n === 7) return [["T", 90, "Mid test (50 Maths in 60 min, 30 GK in 30 min)", { test: "mid" }], ["R", 60, "Error analysis: every wrong answer, and why"], ["M", 60, "Re-do the wrong Maths questions"], ["S", 90, `Science: ${sci}`, { learn: "sci" }], ["E", 30, "Revise the week's words"], sync];
+  if (n === 11) return [["T", 120, "CDS I 2026 Elementary Maths paper: timed, 2 hours", { test: "cds1-2026" }], ["R", 90, "Send all three papers' answers to Claude for marking", { test: "cds1-2026" }], ["M", 90, "Re-do every wrong Maths question"], ["E", 30, "Revise the week's words"], ["R", 30, "Plan Phase 3 with Claude: “Sync with Claude”", { sync: true }]];
+  return [["T", 45, `Week ${n} quiz (40 questions, 40 min)`, { test: "w" + n }], ["R", 45, "Error analysis: every wrong answer, and why"], ["M", 90, "Re-do the week's wrong questions; revise formulas"], ["S", 90, `Science: ${sci}`, { learn: "sci" }], ["E", 60, "Revise the week's 50 words; 1 comprehension"], sync];
+}
+const simDay = (w) => [["T", 120, `9:00–11:00 · English paper (${w.sim})`, { test: w.test }], ["T", 120, `12:30–2:30 · GK paper (${w.sim})`, { test: w.test }], ["T", 120, `4:00–6:00 · Elementary Maths paper (${w.sim}). Eat and rest in the breaks, as on exam day`, { test: w.test }]];
+function practiceDay(w, dow) {
+  const { m, g, e, mock } = w;
+  if (dow >= 1 && dow <= 4) return [["M", 60, `Timed set: ${m}. 30 questions in 35 minutes, then review`, { practice: "m" }], ["G", 40, g, { practice: "g" }], ["E", 20, `${e}: 15 questions, then vocab`, { practice: "e" }]];
+  if (dow === 5) return [["M", 40, "Re-do the questions in your error log"], ["C", 60, "Revise GK notes and this week's current affairs", PIB], ["E", 20, "Vocab revision"]];
+  if (dow === 6) {
+    if (w.sim) return simDay(w);
+    return [["T", 120, `Mock ${mock}: Elementary Maths paper, 2 hours, timed`, { test: w.test }], ["R", 60, "Check and analyse every wrong or skipped question"], ["G", 120, g, { practice: "g" }], ["E", 60, e, { practice: "e" }]];
+  }
+  if (w.sim) return [["R", 120, "Send the simulation answers to Claude and go through the marking", { test: w.test }], ["M", 120, "Re-do every wrong Maths question"], ["G", 90, "Patch the GK areas the paper exposed"], ["E", 30, "Vocab revision"]];
+  return [["T", 120, `Mock ${mock}: English paper, 2 hours`, { test: w.test }], ["T", 120, `Mock ${mock}: GK paper, 2 hours`, { test: w.test }], ["R", 90, "Send all three papers' answers to Claude for marking", { test: w.test }], ["E", 30, "Vocab revision"]];
+}
+const ROTATE = { 1: "history", 2: "geography", 3: "polity and economy", 4: "science", 5: "current affairs, last 6 months" };
+function finalDay(w, dow, s) {
+  if (w.n === 17) {
+    if (dow >= 1 && dow <= 5) return [["M", 50, "Formula sheet, then 25 mixed questions", { practice: "m" }], ["G", 50, `One-page notes: ${ROTATE[dow]}`], ["E", 20, "Vocab revision"]];
+    if (dow === 6) return simDay(w);
+    return [["R", 120, "Send simulation 2 answers to Claude for marking", { test: w.test }], ["M", 120, "Error log: last full pass"], ["G", 90, "One-page notes"], ["E", 30, "Vocab revision"]];
+  }
+  if (s === P.exam) return [["T", 360, "EXAM DAY · English 9–11, GK 12:30–2:30, Maths 4–6 (confirm on your admit card). Guess only after ruling out an option."]];
+  if (dow >= 1 && dow <= 3) return [["M", 50, "30 mixed questions and the formula sheet"], ["G", 50, `One-page notes: ${ROTATE[dow]}`], ["E", 20, "Vocab flashcards"]];
+  if (dow === 4 || dow === 5) return [["R", 60, "Light revision only: formulas and one-page notes. Sleep on time."]];
+  return [["R", 45, "Admit card printed, photo ID, black ballpoint pens, route to the centre checked"], ["R", 60, "Formula sheet one last time, then rest"]];
+}
+const holidayDay = (w) => [["M", 150, `Extra practice, timed: ${w.m}`, { practice: "m" }], ["G", 120, w.g, { learn: "g" }], ["E", 60, w.e, { practice: "e" }], ["C", 30, "Current affairs", PIB]];
+function tasksFor(s) {
+  const w = weekOf(s);
+  if (!w) return null;
+  if (w.n === 0) return { week0: true, list: P.week0, w };
+  const dow = parse(s).getDay();
+  if (S.holiday[s] && dow >= 1 && dow <= 5 && s !== P.exam) return { list: holidayDay(w), hol: true, w };
+  if (w.p <= 2) return { list: buildDay(w, dow), w };
+  if (w.p === 3) return { list: practiceDay(w, dow), w };
+  return { list: finalDay(w, dow, s), w };
+}
+const taskId = (s, i) => (weekOf(s).n === 0 ? `w0#${i}` : `${s}#${i}`);
+function weekStats(w) {
+  if (w.n === 0) { const t = P.week0.length; return [P.week0.filter((_, i) => S.done[`w0#${i}`]).length, t]; }
+  let d = 0, t = 0;
+  for (let s = w.start; s <= w.end; s = addDays(s, 1)) { const r = tasksFor(s); if (!r) continue; r.list.forEach((_, i) => { t++; if (S.done[`${s}#${i}`]) d++; }); }
+  return [d, t];
+}
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+
+/* ---------- tests: dates, results, projection ---------- */
+const testDate = (t) => t.date || (t.week != null ? W(t.week).end : P.exam);
+const paperCounts = (t) => t.counts || (t.kind === "exam" ? null : { eng: 120, gk: 120, maths: 100 });
+const netPct = (p) => Math.max(-100, ((p.c - p.w / 3) / p.n) * 100);
+function resultSummary(r) {
+  const papers = Object.entries(r.papers || {});
+  let c = 0, w = 0, n = 0;
+  papers.forEach(([, p]) => { c += p.c; w += p.w; n += p.n; });
+  const overall = n ? ((c - w / 3) / n) * 100 : 0;
+  const full = papers.length === 3 && papers.every(([k, p]) => p.n === FULL[k]);
+  const out300 = full ? papers.reduce((a, [, p]) => a + netPct(p), 0) : null;
+  return { overall, out300, papers };
+}
+function projections() { // projected /300 after each scored test: latest known net% per subject, summed
+  const rs = [...(G.tests || [])].sort((a, b) => a.date.localeCompare(b.date));
+  const last = {}; const out = [];
+  rs.forEach((r) => {
+    Object.entries(r.papers || {}).forEach(([k, p]) => (last[k] = netPct(p)));
+    const known = Object.keys(last);
+    const proj = known.length === 3 ? known.reduce((a, k) => a + last[k], 0) : null;
+    out.push({ r, proj, last: { ...last } });
+  });
+  return out;
+}
+function testStatus(t) {
+  const r = R(t.id), d = testDate(t);
+  if (r) {
+    const s = resultSummary(r);
+    const met = t.target300 != null && s.out300 != null ? s.out300 >= t.target300 : t.target != null ? s.overall >= t.target : null;
+    const label = s.out300 != null ? `${s.out300.toFixed(1)}/300` : `${s.overall.toFixed(0)}%`;
+    return { key: "scored", html: `<span class="pill ${met === false ? "bad" : "ok"}">${label}${met === true ? " · target met" : met === false ? " · below target" : ""}</span>` };
+  }
+  if (Object.keys(S.ans[t.id] || {}).length) return { key: "answered", html: `<span class="pill warn">Answers saved · send to Claude</span>` };
+  if (G.ready && G.ready[t.id]) return { key: "ready", html: `<span class="pill acc">PDF ready</span>` };
+  if (d === TODAY) return { key: "today", html: `<span class="pill warn">Due today</span>` };
+  if (d < TODAY) return { key: "overdue", html: `<span class="pill bad">Not taken</span>` };
+  const k = daysBetween(TODAY, d);
+  return { key: "upcoming", html: `<span class="pill">In ${k} day${k === 1 ? "" : "s"}</span>` };
+}
+const fmtCounts = (c) => Object.entries(c).map(([k, v]) => `${v} ${k === "maths" ? "Maths" : k === "gk" ? "GK" : "English"}`).join(" · ");
+function testFormat(t) {
+  if (t.kind === "exam") return "3 papers × 2 h · 340 questions";
+  if (t.kind === "upsc" || t.kind === "mock") return "Full papers: 120 English · 120 GK · 100 Maths, 2 h each";
+  return `${fmtCounts(t.counts)} · ${t.mins} min`;
+}
+const testTarget = (t) => (t.target300 != null ? `${t.target300}+/300` : t.target != null ? `${t.target}%+` : t.targetText || "—");
+function claudeKeyword(t) {
+  if (t.id === "diag") return "CDS Diagnostic";
+  if (/^w\d+$/.test(t.id)) return `CDS Week ${t.id.slice(1)} quiz`;
+  if (t.id === "refresher") return "CDS Refresher test";
+  if (t.id === "mid") return "CDS Mid test";
+  if (t.kind === "mock") return `CDS ${t.id === "sim2" ? "Mock 6 (simulation 2)" : t.name}: make all three papers`;
+  return null;
+}
+function topicsFor(t) {
+  if (t.topics) return t.topics;
+  const weeks = t.weeksCovered ? t.weeksCovered.map(W) : t.week != null ? [W(t.week)] : [];
+  if (t.kind === "mock") return "The full CDS syllabus. Maths: arithmetic, algebra, trigonometry, geometry, mensuration, statistics. GK: history, geography, polity, economy, physics, chemistry, biology, environment, defence, current affairs of the last 12 months. English: spotting errors, sentence improvement, synonyms, antonyms, fill in the blanks, cloze, ordering of sentences and words, comprehension, idioms.";
+  const m = weeks.map((w) => w.m).join("; "), g = weeks.map((w) => [w.g, w.sci].filter(Boolean).join("; ")).join("; "), e = weeks.map((w) => w.e).join("; ");
+  return `Maths: ${m}. GK: ${g}.${t.counts && t.counts.eng ? ` English: ${e}.` : ""}`;
+}
+function aiTestPrompt(t) {
+  const c = paperCounts(t);
+  const parts = Object.entries(c).map(([k, v]) => `${v} ${PAPER[k]}`).join(", ");
+  const whole = t.kind === "mock";
+  return `Act as a UPSC CDS (Combined Defence Services) examiner and make me a practice test.
+
+Test: ${t.name}${whole ? " (make ONE paper per reply: English, then GK, then Elementary Maths)" : ""}
+Questions: ${parts}${t.mins ? `. Time limit: ${t.mins} minutes` : ". Time: 2 hours per paper"}.
+Cover only these topics: ${topicsFor(t)}
+
+Rules:
+1. Match real CDS difficulty and style: multiple choice, options (a) to (d), exactly one correct answer.
+2. ${whole ? "Number each paper from 1." : `Number all questions continuously from 1, grouped under the headings ${Object.keys(c).map((k) => PAPER[k]).join(", ")} in that order.`}
+3. Part 1 is the question paper only: no answers, no hints. Lay it out so it prints cleanly as a PDF.
+4. Part 2, on a new page titled "Answer key — do not look", gives the correct option and a one-line solution for every question.
+5. Marking: +1 for a correct answer, minus 1/3 for a wrong one, 0 for a skipped one.
+
+When I finish, I will send my answers as "1-a, 2-c, 3-skip …". Then mark them, give my score with negative marking, explain every wrong answer, and list my weak topics.`;
+}
+
+/* ---------- modules (week × subject) ---------- */
+const modKey = (n, s) => `${n}.${s}`;
+const modState = (n, s) => S.mod[modKey(n, s)] || 0; // 0 not started · 1 learning · 2 done
+const splitTopic = (t) => { const out = []; let depth = 0, cur = ""; for (const ch of t) { if (ch === "(") depth++; if (ch === ")") depth--; if ((ch === "," || ch === ";") && depth === 0) { out.push(cur.trim()); cur = ""; } else cur += ch; } if (cur.trim()) out.push(cur.trim()); return out.map((x) => x.replace(/^and /, "")).filter(Boolean); };
+function teachPrompt(w, s) {
+  const topic = w[s];
+  return `You are my tutor for the UPSC CDS exam (${SUBJ[s].name}). I am a working software engineer; my school ${s === "m" ? "maths is weak, so start from the basics" : "knowledge is rusty, so start from the basics"}.
+
+Teach me: ${topic}
+
+Structure:
+1. The core idea in plain, simple English.
+2. ${s === "m" ? "Every formula and shortcut I must memorise, in one list." : s === "e" ? "The rules I must know, each with one correct and one wrong example." : "The facts that CDS asks most often, as a compact list (dates, names, numbers)."}
+3. Five worked examples in real CDS style, from easy to hard${s === "m" ? ", with full working" : ""}.
+4. Common traps and how to avoid them.
+5. A 10-question practice set (options a–d) with the answer key at the very end.
+
+Keep it focused on what CDS actually asks. Quiz me at the end before moving on.`;
+}
+function practicePrompt(w, s) {
+  return `Act as a UPSC CDS examiner. Make a practice set of 25 multiple-choice questions (options a–d, one correct) on: ${w[s]} (${SUBJ[s].name}).
+Mix easy, medium and hard in real CDS style${s === "m" ? ", including a few that need shortcuts" : ""}.
+Part 1: questions only, laid out to print as a PDF. Part 2 on a new page, "Answer key — do not look": the correct option and a one-line solution for each.
+When I send "1-a, 2-c, 3-skip …", mark it with CDS negative marking (minus 1/3 per wrong answer), explain every mistake and name my weak sub-topics.`;
+}
+const ytLink = (w, s) => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${w[s].split(":")[0].split(",")[0]} ${SUBJ[s].name} CDS exam`)}`;
+
+/* ---------- nav & layout ---------- */
+const VIEWS = [["today", "Today"], ["plan", "Plan"], ["tests", "Tests"], ["vocab", "Vocabulary"], ["notes", "Notes"], ["progress", "Progress"], ["syllabus", "Syllabus"], ["resources", "Resources"], ["how", "How it works"]];
+const NF = () => (window.CDS_NOTES && window.CDS_NOTES.folders) || [];
+// routes: #view, or #notes/<folder>/<item>
+let view = "today", route = ["today"];
+function parseHash() {
+  route = (location.hash || "#today").slice(1).split("/").map((x) => { try { return decodeURIComponent(x); } catch (e) { return x; } });
+  view = route[0];
+  if (!VIEWS.some(([k]) => k === view)) { view = "today"; route = ["today"]; }
+}
+parseHash();
+function renderNav() {
+  const w = weekOf(TODAY);
+  const vd = vDueList().length;
+  const meta = { today: nice(TODAY), plan: w ? `W${w.n}` : "", tests: `${(G.tests || []).length}/${P.tests.length - 1}`, vocab: vd ? `${vd} due` : `${VW().length}` };
+  $("#nav").innerHTML = VIEWS.map(([k, l]) => {
+    if (k === "notes") {
+      const shut = !!S.notesShut;
+      return `<div class="nav-row${shut ? " shut" : ""}"><a href="#notes" class="${view === "notes" && !route[1] ? "on" : ""}" title="Notes">${ic("notes")}<span class="lbl">Notes</span></a><button class="caret" data-notestoggle="1" aria-label="${shut ? "Show" : "Hide"} note folders" aria-expanded="${!shut}">${ic("caret")}</button></div>
+        <div class="nav-sub${shut ? " shut" : ""}">${NF().map((f) => `<a href="#notes/${encodeURIComponent(f.id)}" class="${view === "notes" && route[1] === f.id ? "on" : ""}" title="Notes · ${esc(f.name)}">${ic("folder")}<span class="lbl">${esc(f.name)}</span><small>${f.items.length}</small></a>`).join("")}</div>`;
+    }
+    return `<a href="#${k}" class="${k === view ? "on" : ""}" title="${l}">${ic(k)}<span class="lbl">${l}</span><small>${meta[k] || ""}</small>${k === "vocab" && vd ? '<i class="dot"></i>' : ""}</a>`;
+  }).join("");
+  const toApply = daysBetween(TODAY, P.applyBy), toExam = daysBetween(TODAY, P.exam);
+  const applied = S.applied || G.applied;
+  $("#countdown").innerHTML = `${toApply >= 0 && !applied ? `<div class="count-row hot"><span>Apply by 22 Dec</span><b>${toApply}d</b></div>` : ""}
+    <div class="count-row"><span>Exam · 11 Apr</span><b>${Math.max(0, toExam)}d</b></div>
+    <div class="count-row"><span>Updated by Claude</span><span class="mono small">${esc(G.updated || "—")}</span></div>`;
+}
+window.addEventListener("hashchange", () => { parseHash(); if ($("#drawer").classList.contains("on")) closeDrawer(); render(); window.scrollTo(0, 0); });
+
+/* ---------- shared renderers ---------- */
+function actionBtn(a) {
+  if (!a) return "";
+  if (a.learn) return `<button class="btn sm" data-learn="${a.learn}">Learn</button>`;
+  if (a.practice) return `<button class="btn sm" data-practice="${a.practice}">Practice</button>`;
+  if (a.test) return `<button class="btn sm primary" data-test="${a.test}">Test</button>`;
+  if (a.link) return `<a class="btn sm" href="${a.link}" target="_blank" rel="noopener">Open ↗</a>`;
+  if (a.view) return `<a class="btn sm" href="#${a.view}">Open</a>`;
+  if (a.sync) return `<button class="btn sm" data-sync="1">Sync</button>`;
+  return "";
+}
+function taskList(s) {
+  const r = tasksFor(s);
+  if (!r) return `<div class="empty">No plan for this day.</div>`;
+  const wn = r.w.n;
+  return `<ul class="tasks">${r.list.map((t, i) => {
+    const id = taskId(s, i), on = !!S.done[id];
+    return `<li class="task ${on ? "done" : ""}" data-week="${wn}"><input type="checkbox" data-done="${id}" ${on ? "checked" : ""} aria-label="Done"><span class="tag k-${t[0]}">${KIND[t[0]]}</span><span class="t">${esc(t[2])}</span><span class="min">${t[1]}m</span><span>${actionBtn(t[3])}</span></li>`;
+  }).join("")}</ul>`;
+}
+function moduleCard(w, s) {
+  const st = modState(w.n, s), cl = G.modules && G.modules[modKey(w.n, s)];
+  const color = `var(--c-${SUBJ[s].kind.toLowerCase()})`;
+  return `<div class="mod"><div class="stripe" style="background:${color}"></div><div>
+    <div class="name">${SUBJ[s].name}${st === 2 ? '<span class="pill ok">Done</span>' : st === 1 ? '<span class="pill warn">Learning</span>' : ""}${cl ? `<span class="pill ${cl === "weak" ? "bad" : "acc"}">Claude: ${esc(cl)}</span>` : ""}</div>
+    <div class="topic">${esc(w[s])}</div>
+    <div class="btns"><button class="btn sm" data-learn="${s}" data-w="${w.n}">Learn</button><button class="btn sm" data-practice="${s}" data-w="${w.n}">Practice</button>${w.test && w.n > 0 ? `<button class="btn sm" data-test="${w.test}">Week test</button>` : ""}</div>
+  </div></div>`;
+}
+const subjectsOf = (w) => ["m", "g", "sci", "e"].filter((s) => w[s]);
+
+/* ---------- TODAY ---------- */
+function viewToday() {
+  const w = weekOf(TODAY);
+  if (!w) {
+    const before = TODAY < P.start;
+    return `<div class="page-head"><div><h1>${before ? "The plan starts on 2 Dec 2026" : "The exam is done"}</h1><p>${before ? "Come back on the first day." : "Well done. Record your answers and wait for the result."}</p></div></div>`;
+  }
+  const ph = P.phases[w.p], r = tasksFor(TODAY);
+  const done = r.list.filter((_, i) => S.done[taskId(TODAY, i)]).length;
+  const mins = r.list.reduce((a, t) => a + t[1], 0);
+  const [wd, wt] = weekStats(w);
+  const pr = projections(), last = pr[pr.length - 1];
+  const next = P.tests.filter((t) => !R(t.id) && testDate(t) >= TODAY).sort((a, b) => testDate(a).localeCompare(testDate(b)))[0];
+  const dow = parse(TODAY).getDay();
+  const applied = S.applied || G.applied;
+  const toApply = daysBetween(TODAY, P.applyBy);
+  return `
+  <div class="page-head">
+    <div><div class="crumbs">Week ${w.n} · Phase ${ph.id}: ${esc(ph.name)} · ${range(w.start, w.end)}</div><h1>${longDate(TODAY)}</h1><p>${esc(ph.goal)}</p></div>
+    <div class="btns">${w.n > 0 && dow >= 1 && dow <= 5 ? `<button class="btn" data-hol="${TODAY}">${S.holiday[TODAY] ? "Back to a work day" : "Day off? Use the 6-hour plan"}</button>` : ""}<button class="btn" data-week="${w.n}">Whole week</button></div>
+  </div>
+  ${!applied && toApply >= 0 ? `<div class="card" style="margin-bottom:18px;border-color:var(--bad)"><div class="card-b" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><div><b>Apply for CDS I 2027: ${toApply} day${toApply === 1 ? "" : "s"} left.</b> <span class="muted">Applications close Tue 22 Dec on upsconline.nic.in. Choose IMA, INA and AFA and set your order of preference.</span></div><div class="btns"><a class="btn primary" href="https://upsconline.nic.in/" target="_blank" rel="noopener">Apply ↗</a><button class="btn" data-applied="1">I've applied</button></div></div></div>` : ""}
+  <div class="grid cols-4" style="margin-bottom:18px">
+    <div class="card stat"><div class="k">Today</div><div class="v">${done}<small>/${r.list.length} tasks</small></div><div class="bar" style="margin-top:8px"><i style="width:${pct(done, r.list.length)}%"></i></div><div class="d">${Math.round(mins / 60 * 10) / 10} h planned${r.hol ? " · holiday plan" : ""}</div></div>
+    <div class="card stat"><div class="k">This week</div><div class="v">${pct(wd, wt)}<small>%</small></div><div class="bar" style="margin-top:8px"><i style="width:${pct(wd, wt)}%"></i></div><div class="d">${wd} of ${wt} tasks</div></div>
+    <div class="card stat"><div class="k">Projected score</div><div class="v">${last && last.proj != null ? last.proj.toFixed(0) : "—"}<small>/300</small></div><div class="d">${last && last.proj != null ? `Goal ${P.goal.total} · AFA cut-off ${P.cutoffs[2].score}` : "Appears after your first test"}</div></div>
+    <div class="card stat"><div class="k">Next test</div><div class="v" style="font-size:20px;margin-top:6px">${next ? esc(next.name) : "—"}</div><div class="d">${next ? `${nice(testDate(next))} · ${testDate(next) === TODAY ? "today" : `in ${daysBetween(TODAY, testDate(next))} days`}` : ""}</div>${next ? `<button class="btn sm primary" style="margin-top:8px" data-test="${next.id}">Open test</button>` : ""}</div>
+  </div>
+  <div class="grid cols-2">
+    <div class="card"><div class="card-h"><h2>${r.week0 ? "Week 0 checklist" : "Today's plan"}</h2><span class="sub">Tick as you go. Buttons open the lesson or the test.</span></div>${r.week0 ? week0List() : taskList(TODAY)}</div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><div class="card-h"><h2>This week's modules</h2><span class="sub">Week ${w.n}</span></div><div class="card-b mods">${subjectsOf(w).map((s) => moduleCard(w, s)).join("")}</div></div>
+      <div class="card"><div class="card-h"><h2>Vocabulary</h2><a class="btn ghost sm" href="#vocab">All words</a></div><div class="card-b" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><b class="mono" style="font-size:22px">${vDueList().length}</b> <span class="muted">due today · ${VW().length} words in total</span></div><button class="btn primary sm" data-vreview="1" ${vDueList().length ? "" : "disabled"}>Review</button></div></div>
+      <div class="card"><div class="card-h"><h2>Coach notes</h2><a class="btn ghost sm" href="#progress">All</a></div><div class="card-b grid" style="gap:10px">${(G.notes || []).slice(-3).reverse().map((n) => `<div class="note"><div class="when">${esc(n.date)}</div>${esc(n.text)}</div>`).join("") || '<div class="muted">No notes yet.</div>'}</div></div>
+    </div>
+  </div>`;
+}
+function week0List() {
+  return `<ul class="tasks">${P.week0.map((t, i) => { const id = `w0#${i}`, on = !!S.done[id]; return `<li class="task ${on ? "done" : ""}" data-week="0"><input type="checkbox" data-done="${id}" ${on ? "checked" : ""} aria-label="Done"><span class="tag k-${t[0]}">${KIND[t[0]]}</span><span class="t">${esc(t[2])}</span><span class="min">${t[1]}m</span><span>${actionBtn(t[3])}</span></li>`; }).join("")}</ul>`;
+}
+
+/* ---------- PLAN ---------- */
+function viewPlan() {
+  const cur = weekOf(TODAY);
+  return `<div class="page-head"><div><h1>The plan</h1><p>18 weeks in five phases. Click any topic to learn it, practise it or test it. Dots show your status: <span class="pill">○ not started</span> <span class="pill warn">learning</span> <span class="pill ok">done</span></p></div><div class="btns"><a class="btn" href="#today">Back to today</a></div></div>
+  ${P.phases.map((ph) => `<section class="phase card">
+    <div class="phase-h"><span class="phase-n">Phase ${ph.id}</span><div><h2>${esc(ph.name)} <span class="muted" style="font-weight:500;font-size:16px">· ${esc(ph.dates)}</span></h2><p>${esc(ph.goal)}</p><p class="small"><b>Checkpoint:</b> ${esc(ph.check)}</p></div>${cur && cur.p === ph.id ? '<span class="pill acc">You are here</span>' : ""}</div>
+    <div class="tbl-wrap"><table><thead><tr><th>Week</th><th>Dates</th><th>Maths</th><th>GK</th><th>Science (Sun)</th><th>English</th><th>Test</th><th>Done</th></tr></thead><tbody>
+    ${ph.weeks.map((n) => { const w = W(n), [d, t] = weekStats(w), tt = T(w.test); return `<tr class="${cur && cur.n === n ? "now" : ""}">
+      <td><button class="btn sm" data-week="${n}">W${n}</button></td><td class="small muted" style="white-space:nowrap">${range(w.start, w.end)}</td>
+      ${["m", "g", "sci", "e"].map((s) => `<td style="min-width:170px">${w[s] ? `<button class="cell-btn" data-learn="${s}" data-w="${n}"><span class="dot ${modState(n, s) === 2 ? "d" : modState(n, s) === 1 ? "l" : ""}"></span>${esc(w[s])}</button>` : '<span class="muted">—</span>'}</td>`).join("")}
+      <td style="min-width:150px">${tt ? `<button class="cell-btn" data-test="${tt.id}">${esc(tt.name)}</button><div style="margin-top:4px">${testStatus(tt).html}</div>` : ""}</td>
+      <td style="min-width:90px"><div class="bar"><i style="width:${pct(d, t)}%"></i></div><div class="small muted mono">${d}/${t}</div></td></tr>`; }).join("")}
+    </tbody></table></div></section>`).join("")}`;
+}
+
+/* ---------- TESTS ---------- */
+function viewTests() {
+  const rows = P.tests.map((t) => { const st = testStatus(t); const ready = G.ready && G.ready[t.id]; return `<tr class="${testDate(t) === TODAY ? "now" : ""}">
+    <td class="small" style="white-space:nowrap">${esc(t.dateText || nice(testDate(t)))}</td><td><b>${esc(t.name)}</b>${t.week != null ? `<div class="small muted">Week ${t.week}</div>` : ""}</td>
+    <td class="small">${esc(testFormat(t))}</td><td class="mono small">${esc(testTarget(t))}</td><td>${st.html}</td>
+    <td><div class="btns">${t.kind === "exam" ? "" : `<button class="btn sm primary" data-test="${t.id}">${st.key === "scored" ? "Review" : "Get test"}</button>`}${ready ? `<a class="btn sm" href="${esc(ready)}" target="_blank">PDF</a>` : ""}</div></td></tr>`; }).join("");
+  return `<div class="page-head"><div><h1>Tests</h1><p>Every checkpoint from the diagnostic to the exam. “Get test” gives you the paper, a timer and an answer sheet; Claude marks it and the score lands in Progress.</p></div></div>
+  <div class="card"><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Test</th><th>Format</th><th>Target</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* ---------- PROGRESS ---------- */
+function chartSVG(pr) {
+  const pts = pr.filter((p) => p.proj != null);
+  const top = Math.max(200, Math.ceil((Math.max(0, ...pts.map((p) => p.proj)) + 20) / 50) * 50);
+  const Wd = 640, H = 300, L = 40, Rt = 112, Tp = 14, B = 36;
+  const y = (v) => Tp + (1 - Math.max(0, v) / top) * (H - Tp - B);
+  const n = Math.max(pts.length, 2);
+  const x = (i) => L + 14 + (i / (n - 1)) * (Wd - L - Rt - 28);
+  const xe = Wd - Rt;
+  let g = "";
+  for (let v = 0; v <= top; v += 50) g += `<line x1="${L}" x2="${xe}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)" font-family="var(--mono)">${v}</text>`;
+  // reference lines, labelled in the right gutter; labels are pushed apart so they never overlap
+  const refs = [{ v: P.goal.total, t: `Goal ${P.goal.total}`, c: "var(--ok)", w: 600, d: "7 4", sw: 1.5 }, ...P.cutoffs.map((c) => ({ v: c.score, t: `${c.name} ${c.score}`, c: "var(--warn)", w: 500, d: "4 4", sw: 1 }))].sort((a, b) => b.v - a.v);
+  let lastY = -99;
+  refs.forEach((r) => {
+    const ly = Math.max(y(r.v) + 4, lastY + 15); lastY = ly;
+    g += `<line x1="${L}" x2="${xe}" y1="${y(r.v)}" y2="${y(r.v)}" stroke="${r.c}" stroke-width="${r.sw}" stroke-dasharray="${r.d}"/><line x1="${xe}" x2="${xe + 8}" y1="${y(r.v)}" y2="${ly - 4}" stroke="${r.c}"/><text x="${xe + 12}" y="${ly}" font-size="12" fill="${r.c}" font-weight="${r.w}">${r.t}</text>`;
+  });
+  if (pts.length) {
+    g += `<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts.map((p, i) => `${x(pts.length === 1 ? 0 : i)},${y(p.proj)}`).join(" ")}"/>`;
+    pts.forEach((p, i) => { const xi = x(pts.length === 1 ? 0 : i); g += `<circle cx="${xi}" cy="${y(p.proj)}" r="5" fill="var(--accent)"/><text x="${xi}" y="${y(p.proj) - 10}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)" font-family="var(--mono)">${p.proj.toFixed(0)}</text><text x="${xi}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--muted)">${esc((T(p.r.id) || { name: p.r.id }).name)}</text>`; });
+  } else g += `<text x="${(L + xe) / 2}" y="${y(50)}" text-anchor="middle" font-size="13" fill="var(--muted)">Your scores will plot here after the Diagnostic.</text>`;
+  return `<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Projected score after each test">${g}</svg>`;
+}
+function viewProgress() {
+  const pr = projections(), last = pr[pr.length - 1];
+  const proj = last && last.proj;
+  const weeksLeft = Math.max(1, Math.ceil(daysBetween(TODAY, P.exam) / 7));
+  let heading;
+  if (proj == null) heading = `<b>No full projection yet.</b> It needs a score in all three subjects. The Diagnostic gives your first one.`;
+  else {
+    const gap = P.goal.total - proj;
+    const cleared = P.cutoffs.filter((c) => proj >= c.score).map((c) => c.name);
+    heading = gap <= 0 ? `<b>On course for the goal.</b> Projected ${proj.toFixed(0)}/300, ${(-gap).toFixed(0)} above ${P.goal.total}. Keep the error log going.`
+      : `<b>${gap.toFixed(0)} marks to the goal of ${P.goal.total}.</b> That is about <b>${(gap / weeksLeft).toFixed(1)} marks a week</b> over the ${weeksLeft} weeks left. ${cleared.length ? `Already above the ${cleared.join(", ")} cut-off${cleared.length > 1 ? "s" : ""}.` : "Below all three cut-offs for now: that is expected at the start."}`;
+    if (pr.length > 1 && pr[pr.length - 2].proj != null) { const d = proj - pr[pr.length - 2].proj; heading += ` Change since the last test: <b>${d >= 0 ? "+" : ""}${d.toFixed(0)}</b>.`; }
+  }
+  const subj = [["eng", "English", P.goal.eng], ["maths", "Maths", P.goal.maths], ["gk", "GK", P.goal.gk]];
+  const cur = weekOf(TODAY);
+  const weeks = P.weeks.filter((w) => !cur || w.n <= cur.n);
+  const syl = Object.entries(P.syllabus).map(([k, list]) => { const c = list.filter((_, i) => (S.syl[`${k}#${i}`] || 0) === 2).length, l = list.filter((_, i) => (S.syl[`${k}#${i}`] || 0) === 1).length; return { k, c, l, n: list.length }; });
+  return `<div class="page-head"><div><h1>Progress</h1><p>Where you stand and where you are heading. Scores come from tests Claude has marked; ticks come from this browser.</p></div></div>
+  <div class="card" style="margin-bottom:18px"><div class="card-b">${heading}</div></div>
+  <div class="grid cols-2" style="margin-bottom:18px">
+    <div class="card chart"><div class="card-h"><h2>Projected exam score</h2><span class="sub">out of 300, after each marked test</span></div><div class="card-b">${chartSVG(pr)}<div class="legend" style="margin-top:8px"><span><i style="background:var(--accent)"></i>Your projection</span><span><i style="background:var(--ok)"></i>Goal ${P.goal.total}</span><span><i style="background:var(--warn)"></i>CDS II 2025 cut-offs</span></div></div></div>
+    <div class="card"><div class="card-h"><h2>By subject</h2><span class="sub">latest net score vs your target</span></div><div class="card-b grid" style="gap:16px">
+      ${subj.map(([k, name, goal]) => { const v = last && last.last[k] != null ? last.last[k] : null; return `<div><div style="display:flex;justify-content:space-between"><b>${name}</b><span class="mono small">${v == null ? "no score" : `${v.toFixed(0)} / target ${goal}`}</span></div><div class="bar" style="margin-top:6px;position:relative"><i style="width:${v == null ? 0 : Math.max(0, Math.min(100, v))}%;background:${v != null && v >= goal ? "var(--ok)" : "var(--accent)"}"></i></div><div class="small muted" style="margin-top:2px">${v == null ? "" : v >= goal ? "At or above target" : `${(goal - v).toFixed(0)} below target`}</div></div>`; }).join("")}
+      <div><b>Weak topics</b>${(G.weak || []).length ? `<ul class="clean small">${G.weak.slice(0, 8).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : '<div class="small muted">Claude adds these after marking each test.</div>'}</div>
+    </div></div>
+  </div>
+  <div class="grid cols-2" style="margin-bottom:18px">
+    <div class="card"><div class="card-h"><h2>Consistency</h2><span class="sub">share of each week's tasks ticked</span></div><div class="card-b grid" style="gap:9px">${weeks.map((w) => { const [d, t] = weekStats(w); return `<div style="display:grid;grid-template-columns:44px minmax(0,1fr) 48px;gap:10px;align-items:center"><span class="mono small">W${w.n}</span><div class="bar"><i style="width:${pct(d, t)}%"></i></div><span class="mono small muted" style="text-align:right">${pct(d, t)}%</span></div>`; }).join("")}</div></div>
+    <div class="card"><div class="card-h"><h2>Syllabus coverage</h2><a class="btn ghost sm" href="#syllabus">Update</a></div><div class="card-b grid" style="gap:14px">${syl.map((s) => `<div><div style="display:flex;justify-content:space-between"><b>${s.k === "maths" ? "Elementary Maths" : s.k === "gk" ? "General Knowledge" : "English"}</b><span class="mono small">${s.c}/${s.n} confident · ${s.l} learning</span></div><div class="bar" style="margin-top:6px"><i style="width:${pct(s.c, s.n)}%"></i></div></div>`).join("")}</div></div>
+  </div>
+  <div class="grid cols-2">
+    <div class="card"><div class="card-h"><h2>Test history</h2></div>${(G.tests || []).length ? `<div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Test</th><th>Maths</th><th>GK</th><th>English</th><th>Overall</th></tr></thead><tbody>${[...G.tests].sort((a, b) => b.date.localeCompare(a.date)).map((r) => { const s = resultSummary(r); const cell = (k) => r.papers && r.papers[k] ? `${r.papers[k].c}✓ ${r.papers[k].w}✗ <span class="muted">/${r.papers[k].n}</span>` : '<span class="muted">—</span>'; return `<tr><td class="small">${esc(nice(r.date))}</td><td><button class="cell-btn" data-test="${r.id}"><b>${esc((T(r.id) || { name: r.id }).name)}</b></button></td><td class="mono small">${cell("maths")}</td><td class="mono small">${cell("gk")}</td><td class="mono small">${cell("eng")}</td><td class="mono small">${s.out300 != null ? s.out300.toFixed(1) + "/300" : s.overall.toFixed(0) + "%"}</td></tr>`; }).join("")}</tbody></table></div>` : '<div class="empty">No marked tests yet.</div>'}</div>
+    <div class="card"><div class="card-h"><h2>Coach notes and plan changes</h2></div><div class="card-b grid" style="gap:10px">${[...(G.notes || []).map((n) => ({ ...n, t: "Note" })), ...(G.planChanges || []).map((n) => ({ ...n, t: "Plan" }))].sort((a, b) => b.date.localeCompare(a.date)).map((n) => `<div class="note"><div class="when">${esc(n.date)} · ${n.t}</div>${esc(n.text)}</div>`).join("")}</div></div>
+  </div>`;
+}
+
+/* ---------- SYLLABUS ---------- */
+function viewSyllabus() {
+  const lab = ["Not started", "Learning", "Confident"];
+  return `<div class="page-head"><div><h1>Syllabus</h1><p>The official CDS topics. Mark how confident you feel; Claude uses this with your test scores to move time towards weak topics.</p></div></div>
+  <div class="grid cols-3">${Object.entries(P.syllabus).map(([k, list]) => `<div class="card"><div class="card-h"><h2>${k === "maths" ? "Elementary Maths" : k === "gk" ? "General Knowledge" : "English"}</h2><span class="sub">${list.length} topics</span></div>
+    ${list.map((t, i) => { const v = S.syl[`${k}#${i}`] || 0; const weak = (G.weak || []).some((x) => x.toLowerCase().includes(t.toLowerCase().split(/[,:]/)[0])); return `<div class="syl-row"><span>${esc(t)}${weak ? ' <span class="pill bad">weak</span>' : ""}</span><span class="seg">${lab.map((l, j) => `<button class="${v === j ? "on" : ""}" data-syl="${k}#${i}" data-v="${j}" title="${l}">${["○", "◐", "●"][j]}</button>`).join("")}</span></div>`; }).join("")}</div>`).join("")}</div>`;
+}
+
+/* ---------- RESOURCES ---------- */
+function viewResources() {
+  return `<div class="page-head"><div><h1>Resources</h1><p>Only what the plan uses. Real UPSC papers are held back for the checkpoints: don't open them early.</p></div></div>
+  <div class="grid cols-3">${P.resources.map((g) => `<div class="card"><div class="card-h"><h2>${esc(g.group)}</h2></div><div class="card-b"><ul class="clean">${g.items.map((i) => `<li>${i.url ? `<a href="${i.url}" target="_blank" rel="noopener">${esc(i.name)}</a>` : esc(i.name)}</li>`).join("")}</ul></div></div>`).join("")}
+  <div class="card"><div class="card-h"><h2>Real papers (held back)</h2></div><div class="card-b"><ul class="clean">${P.tests.filter((t) => t.papers).map((t) => `<li><b>${esc(t.name)}</b> · ${esc(t.dateText)}<br>${Object.entries(t.papers).map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${PAPER[k]}</a>`).join(" · ")}</li>`).join("")}</ul></div></div></div>`;
+}
+
+/* ---------- HOW IT WORKS ---------- */
+function viewHow() {
+  const kw = [["CDS Maths Module 4", "Claude teaches week 4's Maths topic from the basics, then practice questions. Also GK, Science, English."], ["CDS Practice Week 4 Maths", "Claude makes a 25-question practice PDF for that module."], ["CDS Diagnostic · CDS Week N quiz · CDS Refresher test · CDS Mid test · CDS Mock N", "Claude makes the question-paper PDF in cds-2027/tests/ and it shows up here as “PDF ready”."], ["CDS Check <test>: 1-a, 2-c, 3-skip …", "Claude marks it with negative marking, explains each mistake, and updates Progress. The answer sheet in each test writes this for you."], ["CDS Sync (the “Sync with Claude” button)", "Your ticks, module and syllabus statuses. Claude reads them and adjusts the plan."], ["CDS Vocab: word, word …", "Claude adds each word to Vocabulary with a picture, a memory trick, Hindi meaning, sentences, synonyms/antonyms and an exam-style check. Words you add in the tracker are copied in this format."], ["CDS Vocab more: word", "More sentences or a harder check for one word."], ["CDS Notes: save … · CDS Notes: add section GK", "Claude saves a sheet to your Notes shelf, or adds a new folder under Notes in the sidebar."], ["CDS Doubt", "Ask anything; Claude explains from the basics."]];
+  return `<div class="page-head"><div><h1>How it works</h1><p>One loop, every week.</p></div></div>
+  <div class="grid cols-4" style="margin-bottom:18px">${[["1. Learn", "Open a module (Plan or Today) and press Learn: what to cover, where to read, and a ready prompt for Claude or any AI."], ["2. Practise", "Press Practice for a 25-question set as a PDF. Log every mistake in a notebook."], ["3. Test", "On test day press Get test: copy the keyword to Claude (or the prompt to any AI), start the timer, fill the answer sheet."], ["4. Review", "Send your answers. Claude marks them, writes notes, flags weak topics and updates this tracker. Progress shows where you're heading."]].map(([h, p]) => `<div class="card card-b"><h3 style="margin-bottom:6px">${h}</h3><div class="muted">${p}</div></div>`).join("")}</div>
+  <div class="card"><div class="card-h"><h2>Keywords to send Claude</h2></div><div class="tbl-wrap"><table><tbody>${kw.map(([k, d]) => `<tr><td style="width:40%"><code>${esc(k)}</code></td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="card" style="margin-top:18px"><div class="card-b small muted">Where things live: <code>cds-2027/data/plan.js</code> (the plan), <code>cds-2027/data/progress.js</code> (scores and notes, written by Claude), <code>cds-2027/tests/</code> (question papers), <code>cds-2027/notes/</code> with <code>data/notes.js</code> (your notes shelf), <code>data/vocab.js</code> (your words). Your ticks are saved in this browser; “Sync with Claude” carries them over.</div></div>`;
+}
+
+/* ---------- drawers ---------- */
+function openDrawer(titleHTML, bodyHTML) { $("#dTitle").innerHTML = titleHTML; $("#dBody").innerHTML = bodyHTML; $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false"); $("#dBody").scrollTop = 0; }
+function closeDrawer() { $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); stopTick(); if (RV) { RV = null; } if (view === "vocab" || view === "today") render(); else renderNav(); }
+const copyBox = (label, text, big) => `<div class="opt"><div class="lbl"><span>${label}</span><button class="btn sm primary" data-copy="${esc(text)}">Copy</button></div><div class="code ${big ? "big" : ""}">${esc(text)}</div></div>`;
+
+function openModule(n, s, focus) {
+  const w = W(n); if (!w || !w[s]) return;
+  const st = modState(n, s);
+  const read = (w.read && w.read[s]) || "Revise your notes for this topic, then past-paper questions on it.";
+  const cl = G.modules && G.modules[modKey(n, s)];
+  const kw = `CDS ${SUBJ[s].name} Module ${n}`, pkw = `CDS Practice Week ${n} ${SUBJ[s].name}`;
+  openDrawer(`<div class="crumbs">Week ${n} · ${range(w.start, w.end)} · ${esc(P.phases[w.p].name)}</div><h2>${SUBJ[s].name}: ${esc(w[s])}</h2>`,
+  `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="small muted">Status</span><span class="seg">${["Not started", "Learning", "Done"].map((l, j) => `<button class="${st === j ? "on" : ""}" data-mod="${modKey(n, s)}" data-v="${j}">${l}</button>`).join("")}</span>${cl ? `<span class="pill ${cl === "weak" ? "bad" : "acc"}">Claude: ${esc(cl)}</span>` : ""}</div>
+  <div class="step"><div class="no">1</div><div><h3>What to cover</h3><ul class="clean">${splitTopic(w[s]).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
+  <div class="step"><div class="no">2</div><div><h3>Where to read</h3><ul class="clean">${read.split(" · ").map((x) => `<li>${esc(x)}</li>`).join("")}</ul><div class="btns" style="margin-top:10px">${notesFor(n, s).map(({ f, it }) => `<a class="btn sm primary" href="${noteLink(f, it)}">Your notes: ${esc(it.title)}</a>`).join("")}<a class="btn sm" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">NCERT books ↗</a><a class="btn sm" href="${ytLink(w, s)}" target="_blank" rel="noopener">Find a video lesson ↗</a></div></div></div>
+  <div class="step" ${focus === "practice" ? "" : ""}><div class="no">3</div><div><h3>Learn it</h3>${copyBox("Ask Claude (recommended): I teach it from your level", kw)}${copyBox("Or paste this into any AI assistant", teachPrompt(w, s), true)}</div></div>
+  <div class="step" id="practiceStep"><div class="no">4</div><div><h3>Practise it</h3>${copyBox("Ask Claude for a 25-question practice PDF", pkw)}${copyBox("Or paste this into any AI assistant", practicePrompt(w, s), true)}<div class="small muted">Then send me your answers as <code>${esc(pkw)}: 1-a, 2-c …</code> and I'll mark them.</div></div></div>
+  ${w.test && T(w.test) && T(w.test).kind !== "exam" ? `<div class="step"><div class="no">5</div><div><h3>Test it</h3><p class="muted" style="margin:0 0 8px">This week ends with: <b>${esc(T(w.test).name)}</b> on ${esc(T(w.test).dateText || nice(testDate(T(w.test))))}.</p><button class="btn primary" data-test="${w.test}">Open the week test</button></div></div>` : ""}`);
+  if (focus === "practice") setTimeout(() => { const el = $("#practiceStep"); if (el) el.scrollIntoView({ block: "start" }); }, 220);
+}
+
+let tick = null;
+const stopTick = () => { if (tick) clearInterval(tick); tick = null; };
+function openTest(id) {
+  const t = T(id); if (!t) return;
+  const r = R(id), ready = G.ready && G.ready[id], kw = claudeKeyword(t);
+  const counts = paperCounts(t);
+  let body = "";
+  if (r) {
+    const s = resultSummary(r);
+    body += `<div class="card"><div class="card-h"><h3>Your result · ${esc(nice(r.date))}</h3><b class="mono">${s.out300 != null ? s.out300.toFixed(1) + "/300" : s.overall.toFixed(0) + "%"}</b></div><div class="card-b grid" style="gap:8px">${s.papers.map(([k, p]) => `<div style="display:flex;justify-content:space-between"><span>${PAPER[k]}</span><span class="mono small">${p.c} right · ${p.w} wrong · ${p.s} skipped · net ${netPct(p).toFixed(0)}%</span></div>`).join("")}${r.weak && r.weak.length ? `<div><b>Weak topics</b><ul class="clean small">${r.weak.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}${r.notes ? `<div class="note">${esc(r.notes)}</div>` : ""}${r.report ? `<a class="btn sm" href="${esc(r.report)}" target="_blank">Full marking report</a>` : ""}</div></div>`;
+  }
+  if (t.kind === "exam") body += `<div class="card card-b">The real exam. English 9–11, GK 12:30–2:30, Maths 4–6 (confirm on your admit card). Afterwards, note your answers from memory and send them with the official key when UPSC releases it.</div>`;
+  else {
+    body += `<div class="step"><div class="no">1</div><div><h3>Get the question paper</h3>`;
+    if (ready) body += `<div class="opt"><div class="lbl"><span>Your paper is ready</span><a class="btn sm primary" href="${esc(ready)}" target="_blank">Open PDF</a></div><div class="small muted">Made by Claude: ${esc(ready)}</div></div>`;
+    if (t.papers) body += `<div class="opt"><div class="lbl"><span>The real UPSC papers</span></div><div class="btns">${Object.entries(t.papers).map(([k, u]) => `<a class="btn sm" href="${u}" target="_blank" rel="noopener">${PAPER[k]} ↗</a>`).join("")}</div><div class="small muted">Print them or open on a second screen. No answer key until you've sent your answers.</div></div>`;
+    if (kw && !ready) body += copyBox("Ask Claude: I make the PDF and it appears here", kw);
+    if (t.kind !== "upsc") body += copyBox("No platform? Paste this into any AI assistant", aiTestPrompt(t), true);
+    body += `</div></div>`;
+    body += `<div class="step"><div class="no">2</div><div><h3>Take it like the exam</h3><ul class="clean small"><li>One sitting, no notes, phone away.</li><li>Negative marking: a wrong answer costs ⅓ of a question. Skip when you can't rule out two options.</li><li>Mark answers in the sheet below as you go.</li></ul>
+      <div class="opt" style="margin-top:10px"><div class="lbl"><span>Timer</span><span class="timer" id="timer">${fmtTime((t.mins || 120) * 60)}</span></div><div class="btns"><button class="btn sm primary" data-timer="${id}" data-mins="${t.mins || 120}">${S.timer[id] ? "Restart" : "Start"} ${t.mins || 120} min</button>${S.timer[id] ? `<button class="btn sm" data-timerstop="${id}">Stop</button>` : ""}</div></div></div></div>`;
+    body += `<div class="step"><div class="no">3</div><div><h3>Answer sheet</h3><div class="small muted" style="margin-bottom:6px">Click a–d; click again to clear. Unmarked questions count as skipped.</div>${answerSheet(t, counts)}<div class="btns" style="margin-top:12px"><button class="btn primary" data-sendans="${id}">Copy answers for Claude</button><button class="btn ghost" data-clearans="${id}">Clear sheet</button></div></div></div>`;
+    body += `<div class="step"><div class="no">4</div><div><h3>Send and review</h3><p class="muted" style="margin:0">Paste the copied answers to Claude (or send a photo/PDF of your marked paper). I mark it with negative marking, explain every mistake, flag weak topics and update Progress and the plan.</p></div></div>`;
+  }
+  openDrawer(`<div class="crumbs">${esc(t.dateText || longDate(testDate(t)))} · ${esc(testFormat(t))} · target ${esc(testTarget(t))}</div><h2>${esc(t.name)}</h2>`, body);
+  if (S.timer[id]) runTimer(id, t.mins || 120);
+}
+function answerSheet(t, counts) {
+  const a = S.ans[t.id] || {};
+  const continuous = t.kind === "claude";
+  let html = "", q = 0;
+  for (const [k, n] of Object.entries(counts)) {
+    html += `<div class="sheet-sec">${PAPER[k]} · ${n} questions</div><div class="sheet">`;
+    for (let i = 1; i <= n; i++) {
+      const num = continuous ? ++q : i, key = continuous ? String(num) : `${k}:${i}`;
+      html += `<div class="q"><span class="qn">${num}</span>${["a", "b", "c", "d"].map((o) => `<button class="${a[key] === o ? "on" : ""}" data-ans="${t.id}|${key}|${o}">${o}</button>`).join("")}</div>`;
+    }
+    html += `</div>`;
+  }
+  return html;
+}
+function answersText(id) {
+  const t = T(id), a = S.ans[id] || {}, counts = paperCounts(t);
+  const continuous = t.kind === "claude";
+  const lines = [`CDS Check ${id} (${t.name}), taken ${TODAY}:`];
+  let q = 0;
+  for (const [k, n] of Object.entries(counts)) {
+    const parts = [];
+    for (let i = 1; i <= n; i++) { const num = continuous ? ++q : i; const key = continuous ? String(num) : `${k}:${i}`; parts.push(`${num}-${a[key] || "skip"}`); }
+    lines.push(`${PAPER[k]}: ${parts.join(", ")}`);
+  }
+  return lines.join("\n");
+}
+const fmtTime = (sec) => `${pad(Math.floor(sec / 60))}:${pad(Math.max(0, sec % 60))}`;
+function runTimer(id, mins) {
+  stopTick();
+  const upd = () => { const el = $("#timer"); if (!el) return stopTick(); const left = Math.round(mins * 60 - (Date.now() - S.timer[id]) / 1000); el.textContent = left > 0 ? fmtTime(left) : "Time up"; el.style.color = left < 300 ? "var(--bad)" : ""; if (left <= 0) stopTick(); };
+  upd(); tick = setInterval(upd, 1000);
+}
+function openWeek(n) {
+  const w = W(n), [d, t] = weekStats(w);
+  let body = `<div class="mods">${subjectsOf(w).map((s) => moduleCard(w, s)).join("")}</div>`;
+  if (n === 0) body += `<div class="card">${week0List()}</div>`;
+  else for (let s = w.start; s <= w.end; s = addDays(s, 1)) {
+    const r = tasksFor(s), dow = parse(s).getDay();
+    body += `<div class="card"><div class="card-h"><h3>${longDate(s)}${s === TODAY ? ' <span class="pill acc">Today</span>' : ""}${r.hol ? ' <span class="pill warn">Holiday plan</span>' : ""}</h3>${dow >= 1 && dow <= 5 ? `<button class="btn ghost sm" data-hol="${s}">${S.holiday[s] ? "Work day" : "Day off"}</button>` : ""}</div>${taskList(s)}</div>`;
+  }
+  openDrawer(`<div class="crumbs">${range(w.start, w.end)} · ${esc(P.phases[w.p].name)} · ${d}/${t} tasks done</div><h2>Week ${n}</h2>`, body);
+}
+function openSync() {
+  const lines = [`CDS Sync ${TODAY}`];
+  lines.push(`Applied: ${S.applied || G.applied ? "yes" : "not yet"}`);
+  const cur = weekOf(TODAY);
+  lines.push(`Tasks done: ${P.weeks.filter((w) => !cur || w.n <= cur.n).map((w) => { const [d, t] = weekStats(w); return `W${w.n} ${d}/${t}`; }).join(", ")}`);
+  const mods = Object.entries(S.mod).filter(([, v]) => v).map(([k, v]) => `${k} ${["", "learning", "done"][v]}`);
+  if (mods.length) lines.push(`Modules: ${mods.join(", ")}`);
+  const syl = Object.entries(S.syl).filter(([, v]) => v).map(([k, v]) => { const [p, i] = k.split("#"); return `${P.syllabus[p][i]} (${["", "learning", "confident"][v]})`; });
+  if (syl.length) lines.push(`Syllabus: ${syl.join("; ")}`);
+  const hol = Object.keys(S.holiday).filter((k) => S.holiday[k]);
+  if (hol.length) lines.push(`Days off: ${hol.join(", ")}`);
+  const pend = Object.entries(S.ans).filter(([id, a]) => Object.keys(a).length && !R(id)).map(([id, a]) => `${id} (${Object.keys(a).length} answered)`);
+  if (pend.length) lines.push(`Answer sheets not yet marked: ${pend.join(", ")}`);
+  if (VW().length) { const often = VW().filter((x) => (vrec(x.w) || {}).lapses >= 2).map((x) => x.w); lines.push(`Vocab: ${VW().length} words, ${vDueList().length} due, ${VW().filter((x) => vStatus(x.w) === "mastered").length} mastered${often.length ? `; often forgotten: ${often.join(", ")}` : ""}`); }
+  if (S.myWords.length) lines.push(`New words to add (CDS Vocab): ${S.myWords.map((p) => p.note ? `${p.w} (${p.note})` : p.w).join(", ")}`);
+  const text = lines.join("\n");
+  openDrawer(`<div class="crumbs">Keeps Claude in step with this browser</div><h2>Sync with Claude</h2>`,
+    `<p class="muted" style="margin:0">Your ticks live in this browser. Copy this and paste it to Claude with anything you want to say (what felt hard, days you'll miss). I update the plan and your progress file.</p>
+     <div class="opt"><div class="lbl"><span>Anything to add?</span></div><textarea id="syncNote" rows="3" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text)" placeholder="e.g. Percentages felt hard; I'll miss Wednesday"></textarea></div>
+     <div class="code big" id="syncText">${esc(text)}</div><button class="btn primary" data-copysync="1">Copy for Claude</button>`);
+  $("#dBody").dataset.sync = text;
+}
+
+/* ---------- NOTES ---------- */
+const noteLink = (f, it) => `#notes/${encodeURIComponent(f.id)}/${encodeURIComponent(it.id)}`;
+const notesFor = (n, s) => NF().flatMap((f) => f.items.filter((it) => it.week === n && it.subj === s).map((it) => ({ f, it })));
+function viewNotes() {
+  const f = NF().find((x) => x.id === route[1]);
+  if (!f) return notesHome();
+  const it = route[2] && f.items.find((x) => x.id === route[2]);
+  return it ? noteReader(f, it) : notesFolder(f);
+}
+function notesHome() {
+  const total = NF().reduce((a, f) => a + f.items.length, 0);
+  return `<div class="page-head"><div><h1>Notes</h1><p>Your reference shelf. Lesson sheets, formula lists and cheat sheets, sorted by subject, so you can open them any time.</p></div></div>
+  ${NF().length ? `<div class="folder-grid">${NF().map((f) => `<a class="card folder" href="#notes/${encodeURIComponent(f.id)}"><span class="fi">${ic("folder")}</span><h3>${esc(f.name)}</h3><span class="muted small">${esc(f.desc || "")}</span><span class="small mono" style="margin-top:4px">${f.items.length} file${f.items.length === 1 ? "" : "s"}</span></a>`).join("")}</div>` : `<div class="card empty">No notes yet.</div>`}
+  <p class="small muted" style="margin-top:18px">${total} file${total === 1 ? "" : "s"} in total. Claude adds a sheet here each time it teaches a module. To keep something, send <code>CDS Notes: save …</code>; for a new section, <code>CDS Notes: add section GK</code>.</p>`;
+}
+function notesFolder(f) {
+  return `<div class="page-head"><div><div class="crumbs"><a href="#notes">Notes</a> / ${esc(f.name)}</div><h1>${esc(f.name)}</h1><p>${esc(f.desc || "")}</p></div><a class="btn" href="#notes">All folders</a></div>
+  <div class="card">${f.items.length ? f.items.slice().reverse().map((it) => `<div class="file-row"><span class="fi">${ic("file")}</span><div><h3><a href="${noteLink(f, it)}">${esc(it.title)}</a></h3><div class="small">${esc(it.desc || "")}</div><div class="meta">${it.week != null ? `Week ${it.week} · ` : ""}added ${esc(nice(it.added))}</div></div><div class="btns"><a class="btn sm primary" href="${noteLink(f, it)}">Read</a>${it.pdf ? `<a class="btn sm" href="${esc(it.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : ""}</div></div>`).join("") : `<div class="empty">This folder is empty.</div>`}</div>`;
+}
+function noteReader(f, it) {
+  const src = it.html || it.pdf;
+  return `<div class="page-head"><div><div class="crumbs"><a href="#notes">Notes</a> / <a href="#notes/${encodeURIComponent(f.id)}">${esc(f.name)}</a></div><h1>${esc(it.title)}</h1><p>${esc(it.desc || "")}</p></div><div class="btns">${it.pdf ? `<a class="btn primary" href="${esc(it.pdf)}" target="_blank" rel="noopener">Open PDF to print ↗</a>` : ""}<a class="btn" href="#notes/${encodeURIComponent(f.id)}">Back to ${esc(f.name)}</a></div></div>
+  <div class="card reader"><iframe src="${esc(src)}" title="${esc(it.title)}"></iframe></div>`;
+}
+
+/* ---------- VOCABULARY ---------- */
+let vFilter = "all", vQuery = "";
+function viewVocab() {
+  const all = VW(), due = vDueList().length, cnt = (s) => all.filter((x) => vStatus(x.w) === s).length;
+  const pend = S.myWords;
+  return `<div class="page-head"><div><h1>Vocabulary</h1><p>Every word gets a picture, a memory trick and real sentences. Review the due cards each day: words you forget come back tomorrow, words you know come back later and later.</p></div><div class="btns"><button class="btn primary" data-vreview="1" ${due ? "" : "disabled"}>${due ? `Review ${due} due` : "Nothing due today"}</button></div></div>
+  <div class="grid cols-4" style="margin-bottom:18px">
+    <div class="card stat"><div class="k">Words</div><div class="v">${all.length}</div><div class="d">in your notebook${pend.length ? ` · ${pend.length} waiting for Claude` : ""}</div></div>
+    <div class="card stat"><div class="k">Due today</div><div class="v">${due}</div><div class="d">${due ? "about " + Math.max(1, Math.round(due * 0.4)) + " min of review" : "all caught up"}</div></div>
+    <div class="card stat"><div class="k">Learning</div><div class="v">${cnt("learning")}</div><div class="d">seen, not yet locked in</div></div>
+    <div class="card stat"><div class="k">Mastered</div><div class="v">${cnt("mastered")}</div><div class="d">known 5 reviews in a row</div></div>
+  </div>
+  <div class="card" style="margin-bottom:18px"><div class="card-h"><h2>Add words</h2><span class="sub">Add them here, or send them straight to Claude: <code>CDS Vocab: word, word …</code></span></div>
+    <div class="card-b"><form class="vadd" id="vAdd"><input id="vWord" placeholder="Word, idiom or phrase" autocomplete="off" required><input id="vNote" placeholder="Where you saw it, or what you think it means (optional)" autocomplete="off"><button class="btn primary">Add</button></form>
+    ${pend.length ? `<div class="vpend"><div class="small muted">Waiting for Claude to add a picture, a trick and examples (${pend.length}):</div><div class="btns">${pend.map((p, i) => `<span class="chip">${esc(p.w)}${p.note ? ` <i>· ${esc(p.note)}</i>` : ""}<button data-vdel="${i}" aria-label="Remove ${esc(p.w)}">✕</button></span>`).join("")}</div><button class="btn sm primary" data-vsend="1">Copy for Claude</button></div>` : ""}
+    </div></div>
+  <div class="vbar"><input id="vSearch" type="search" placeholder="Search words, meanings, Hindi…" value="${esc(vQuery)}"><span class="seg">${[["all", "All"], ["due", "Due"], ["new", "New"], ["learning", "Learning"], ["mastered", "Mastered"]].map(([k, l]) => `<button class="${vFilter === k ? "on" : ""}" data-vfilter="${k}">${l}</button>`).join("")}</span></div>
+  <div id="vgrid">${vocabGrid()}</div>`;
+}
+function vocabGrid() {
+  if (!VW().length) return `<div class="card empty">No words yet. Add some above or send them to Claude.</div>`;
+  const q = vQuery.trim().toLowerCase();
+  const list = VW().filter((x) => (vFilter === "all" || (vFilter === "due" ? vDue(x.w) : vStatus(x.w) === vFilter)) && (!q || [x.w, x.meaning, x.hi, (x.syn || []).join(" ")].join(" ").toLowerCase().includes(q))).slice().reverse();
+  return list.length ? `<div class="vgrid">${list.map(vCard).join("")}</div>` : `<div class="card empty">No words match.</div>`;
+}
+function vCard(x) {
+  const st = vStatus(x.w), r = vrec(x.w), due = vDue(x.w);
+  const pill = st === "new" ? `<span class="pill acc">New</span>` : st === "mastered" ? `<span class="pill ok">Mastered${due ? " · due" : ""}</span>` : `<span class="pill ${due ? "warn" : ""}">${due ? "Due today" : `Next in ${daysBetween(TODAY, r.due)}d`}</span>`;
+  return `<article class="card vcard" data-vword="${esc(x.w)}" tabindex="0">${vImg(x)}<div class="vc-b"><div class="vc-h"><h3>${esc(x.w)}</h3><span class="muted small">${esc(x.pos || "")}</span><button class="btn ghost sm vsay" data-say="${esc(x.w)}" title="Hear it" aria-label="Hear ${esc(x.w)}">🔊</button></div>${x.hi ? `<div class="vhi">${esc(x.hi)}</div>` : ""}<p>${esc(x.meaning)}</p>${x.mnemonic ? `<div class="vtrick"><b>Trick</b>${esc(x.mnemonic)}</div>` : ""}<div class="vc-f">${pill}<span class="small muted">${x.added ? `Added ${nice(x.added)}` : ""}</span></div></div></article>`;
+}
+const chips = (arr, cls) => (arr || []).map((s) => `<span class="pill ${cls}">${esc(s)}</span>`).join("") || '<span class="small muted">—</span>';
+function openWord(w) {
+  const x = VW().find((v) => vkey(v.w) === vkey(w)); if (!x) return;
+  const r = vrec(x.w);
+  openDrawer(`<div class="crumbs">${esc(x.pos || "")}${x.say ? ` · <span class="mono">${esc(x.say)}</span>` : ""}${x.added ? ` · added ${esc(nice(x.added))}` : ""}</div><h2 style="display:flex;gap:8px;align-items:center">${esc(x.w)} <button class="btn ghost sm" data-say="${esc(x.w)}" aria-label="Hear it">🔊</button></h2>`,
+  `${vImg(x, "big")}
+   <div><div class="vmean">${esc(x.meaning)}</div>${x.hi ? `<div class="vhi">${esc(x.hi)}</div>` : ""}</div>
+   ${x.picture ? `<div class="step"><div class="no">1</div><div><h3>Picture it</h3><p class="m0">${esc(x.picture)}</p></div></div>` : ""}
+   ${x.mnemonic ? `<div class="step"><div class="no">2</div><div><h3>Memory trick</h3><div class="note">${esc(x.mnemonic)}</div></div></div>` : ""}
+   <div class="step"><div class="no">3</div><div><h3>In sentences</h3><ul class="clean">${(x.examples || []).map((e) => `<li>${hl(e, x.w)}</li>`).join("")}</ul></div></div>
+   <div class="step"><div class="no">4</div><div><h3>Synonyms and antonyms</h3><div class="vchips"><span class="small muted">Same</span>${chips(x.syn, "ok")}</div><div class="vchips"><span class="small muted">Opposite</span>${chips(x.ant, "bad")}</div></div></div>
+   ${x.q ? `<div class="step"><div class="no">5</div><div><h3>Exam-style check</h3><p class="m0" style="margin-bottom:8px">${esc(x.q.stem)}</p><div class="vq">${x.q.opts.map((o, i) => `<button class="btn" data-vq="${i}" data-a="${x.q.a}">(${"abcd"[i]}) ${esc(o)}</button>`).join("")}</div></div></div>` : ""}
+   <div class="opt"><div class="lbl"><span>Your review</span><span class="small muted">${r ? `Box ${r.box} of 6 · next ${r.due <= TODAY ? "today" : nice(r.due)}${r.lapses ? ` · forgotten ${r.lapses}×` : ""}` : "Not reviewed yet"}</span></div><div class="btns"><button class="btn bad" data-vgrade="0" data-word="${esc(x.w)}">I forgot it</button><button class="btn primary" data-vgrade="1" data-word="${esc(x.w)}">I knew it</button></div></div>
+   ${copyBox("Want more? Ask Claude for extra sentences or a harder check", `CDS Vocab more: ${x.w}`)}`);
+  $("#dBody").dataset.ctx = `word|${x.w}`;
+}
+let RV = null;
+function startReview() {
+  const due = vDueList(); if (!due.length) return toast("Nothing due today.");
+  RV = { q: [...shuffle(due.filter((x) => vrec(x.w))), ...due.filter((x) => !vrec(x.w))].map((x) => x.w), i: 0, show: false, knew: 0, forgot: 0, again: new Set() };
+  showCard();
+}
+function showCard() {
+  if (!RV) return;
+  $("#dBody").dataset.ctx = "";
+  if (RV.i >= RV.q.length) {
+    const left = vDueList().length, k = RV.knew, f = RV.forgot; RV = null; render();
+    return openDrawer(`<div class="crumbs">Vocabulary</div><h2>Review done</h2>`, `<div class="flash"><div class="fw">${k} known · ${f} forgotten</div></div><p class="muted center m0">Forgotten words come back tomorrow; known ones come back later each time.${left ? "" : " Nothing else is due today."}</p><div class="btns rv"><button class="btn primary" data-vclose="1">Close</button></div>`);
+  }
+  const x = VW().find((v) => v.w === RV.q[RV.i]);
+  const head = `<div class="crumbs">Review · card ${RV.i + 1} of ${RV.q.length}${RV.again.has(x.w) ? " · once more" : ""}</div><h2>Vocabulary review</h2>`;
+  const front = `<div class="flash"><div class="fw">${esc(x.w)}</div><div class="muted">${esc(x.pos || "")}${x.say ? ` · ${esc(x.say)}` : ""} <button class="btn ghost sm" data-say="${esc(x.w)}" aria-label="Hear it">🔊</button></div></div>`;
+  const bar = `<div class="bar"><i style="width:${pct(RV.i, RV.q.length)}%"></i></div>`;
+  openDrawer(head, RV.show
+    ? `${front}${vImg(x, "big")}<div class="center"><div class="vmean">${esc(x.meaning)}</div>${x.hi ? `<div class="vhi">${esc(x.hi)}</div>` : ""}</div>${x.mnemonic ? `<div class="note">${esc(x.mnemonic)}</div>` : ""}${x.examples && x.examples[0] ? `<p class="m0 center">${hl(x.examples[0], x.w)}</p>` : ""}<div class="btns rv"><button class="btn lg bad" data-vrv="0">Forgot <kbd>1</kbd></button><button class="btn lg primary" data-vrv="1">Knew it <kbd>2</kbd></button></div>${bar}`
+    : `${front}<p class="muted center m0">Say the meaning out loud, or use the word in a sentence. Then check.</p><div class="btns rv"><button class="btn lg primary" data-vshow="1">Show answer <kbd>Space</kbd></button></div>${bar}`);
+}
+function rvGrade(knew) {
+  const w = RV.q[RV.i], second = RV.again.has(w);
+  if (!second) { vGrade(w, knew); knew ? RV.knew++ : RV.forgot++; if (!knew) { RV.again.add(w); RV.q.push(w); } }
+  RV.i++; RV.show = false; showCard();
+}
+
+/* ---------- render & events ---------- */
+function render() {
+  renderNav();
+  const fn = { today: viewToday, plan: viewPlan, tests: viewTests, vocab: viewVocab, notes: viewNotes, progress: viewProgress, syllabus: viewSyllabus, resources: viewResources, how: viewHow }[view];
+  $("#main").innerHTML = fn();
+}
+function rerenderOpenDrawer() { /* keep drawer content in step after a change inside it */ const k = $("#dBody").dataset.ctx; if (!k) return; const [type, a, b, c] = k.split("|"); if (type === "mod") openModule(+a, b, c); else if (type === "test") openTest(a); else if (type === "week") openWeek(+a); else if (type === "word") openWord(a); }
+
+document.addEventListener("click", (ev) => {
+  const el = ev.target.closest("[data-done],[data-learn],[data-practice],[data-test],[data-week],[data-hol],[data-copy],[data-mod],[data-syl],[data-ans],[data-sendans],[data-clearans],[data-timer],[data-timerstop],[data-sync],[data-copysync],[data-applied],[data-notestoggle],[data-say],[data-vword],[data-vreview],[data-vfilter],[data-vdel],[data-vsend],[data-vq],[data-vgrade],[data-vshow],[data-vrv],[data-vclose]");
+  if (!el) return;
+  const d = el.dataset;
+  if (d.notestoggle) { S.notesShut = !S.notesShut; save(); renderNav(); return; }
+  if (d.say) { say(d.say); return; }
+  if (d.vword) { openWord(d.vword); return; }
+  if (d.vreview) { startReview(); return; }
+  if (d.vfilter) { vFilter = d.vfilter; render(); return; }
+  if (d.vdel !== undefined) { S.myWords.splice(+d.vdel, 1); save(); render(); return; }
+  if (d.vsend) { copy(`CDS Vocab: ${S.myWords.map((p) => p.note ? `${p.w} (${p.note})` : p.w).join(", ")}`, "Copied. Paste it to Claude."); return; }
+  if (d.vq !== undefined) { const ok = +d.vq === +d.a; el.parentElement.querySelectorAll("button").forEach((b, i) => { b.classList.toggle("right", i === +d.a && ok || (i === +d.a && !ok)); b.classList.toggle("wrong", b === el && !ok); }); toast(ok ? "Correct." : "Not quite: the green one is right."); return; }
+  if (d.vgrade !== undefined) { vGrade(d.word, d.vgrade === "1"); toast(d.vgrade === "1" ? "Good. It comes back later." : "It comes back tomorrow."); render(); openWord(d.word); return; }
+  if (d.vshow) { RV.show = true; showCard(); return; }
+  if (d.vrv !== undefined) { rvGrade(d.vrv === "1"); return; }
+  if (d.vclose) { closeDrawer(); return; }
+  const ctxWeek = () => +(d.w ?? el.closest("[data-week]")?.dataset.week ?? (weekOf(TODAY) || { n: 0 }).n);
+  if (d.done !== undefined && el.tagName === "INPUT") { S.done[d.done] = el.checked; if (!el.checked) delete S.done[d.done]; save(); el.closest(".task").classList.toggle("done", el.checked); renderNav(); if (!$("#drawer").classList.contains("on")) render(); return; }
+  if (d.learn) { const n = ctxWeek(); openModule(n, d.learn); $("#dBody").dataset.ctx = `mod|${n}|${d.learn}`; return; }
+  if (d.practice) { const n = ctxWeek(); openModule(n, d.practice, "practice"); $("#dBody").dataset.ctx = `mod|${n}|${d.practice}|practice`; return; }
+  if (d.test) { openTest(d.test); $("#dBody").dataset.ctx = `test|${d.test}`; return; }
+  if (d.week !== undefined && el.tagName === "BUTTON") { openWeek(+d.week); $("#dBody").dataset.ctx = `week|${d.week}`; return; }
+  if (d.hol) { S.holiday[d.hol] = !S.holiday[d.hol]; if (!S.holiday[d.hol]) delete S.holiday[d.hol]; save(); render(); rerenderOpenDrawer(); return; }
+  if (d.copy !== undefined) { copy(d.copy); return; }
+  if (d.mod) { S.mod[d.mod] = +d.v; save(); render(); rerenderOpenDrawer(); return; }
+  if (d.syl) { S.syl[d.syl] = +d.v; save(); render(); return; }
+  if (d.ans) { const [id, key, o] = d.ans.split("|"); S.ans[id] = S.ans[id] || {}; if (S.ans[id][key] === o) delete S.ans[id][key]; else S.ans[id][key] = o; save(); el.parentElement.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === el && S.ans[id][key] === o)); return; }
+  if (d.sendans) { copy(answersText(d.sendans), "Answers copied. Paste them to Claude."); render(); return; }
+  if (d.clearans) { if (confirm("Clear every answer on this sheet?")) { delete S.ans[d.clearans]; save(); rerenderOpenDrawer(); render(); } return; }
+  if (d.timer) { S.timer[d.timer] = Date.now(); save(); rerenderOpenDrawer(); return; }
+  if (d.timerstop) { delete S.timer[d.timerstop]; save(); stopTick(); rerenderOpenDrawer(); return; }
+  if (d.sync) { openSync(); $("#dBody").dataset.ctx = ""; return; }
+  if (d.copysync) { const note = ($("#syncNote") || {}).value; copy($("#dBody").dataset.sync + (note ? `\nNote: ${note}` : "")); return; }
+  if (d.applied) { S.applied = true; save(); render(); toast("Marked as applied. Sync with Claude when you can."); return; }
+});
+$("#scrim").onclick = closeDrawer; $("#dClose").onclick = closeDrawer;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+$("#syncBtn").onclick = () => { openSync(); $("#dBody").dataset.ctx = ""; };
+
+/* theme */
+const themes = ["auto", "light", "dark"];
+let theme = "auto"; try { theme = localStorage.getItem(KEY + "-theme") || "auto"; } catch (e) {}
+function applyTheme() { if (theme === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", theme); $("#themeBtn").innerHTML = `${ic("theme")}<span class="lbl">Theme: ${theme}</span>`; }
+
+/* collapsible sidebar (remembered in this browser; press [ to toggle) */
+$("#syncBtn").innerHTML = `${ic("sync")}<span class="lbl">Sync with Claude</span>`;
+$("#sideBtn").innerHTML = ic("side");
+let sideCollapsed = false; try { sideCollapsed = localStorage.getItem(KEY + "-side") === "1"; } catch (e) {}
+function applySide() { document.querySelector(".app").classList.toggle("collapsed", sideCollapsed); const t = sideCollapsed ? "Expand the sidebar  [" : "Collapse the sidebar  ["; $("#sideBtn").title = t; $("#sideBtn").setAttribute("aria-label", t); }
+$("#sideBtn").onclick = () => { sideCollapsed = !sideCollapsed; try { localStorage.setItem(KEY + "-side", sideCollapsed ? "1" : "0"); } catch (e) {} applySide(); };
+applySide();
+
+/* vocabulary form, search and review keys */
+document.addEventListener("submit", (e) => {
+  if (e.target.id !== "vAdd") return;
+  e.preventDefault();
+  const w = $("#vWord").value.trim(), note = $("#vNote").value.trim();
+  if (!w) return;
+  if (VW().some((x) => vkey(x.w) === vkey(w))) { toast(`“${w}” is already in your notebook.`); openWord(w); return; }
+  if (S.myWords.some((p) => vkey(p.w) === vkey(w))) { toast("Already waiting for Claude."); return; }
+  S.myWords.push({ w, note, added: TODAY }); save(); render();
+  toast("Added. Copy the list to Claude when you're done."); $("#vWord").focus();
+});
+document.addEventListener("input", (e) => { if (e.target.id === "vSearch") { vQuery = e.target.value; $("#vgrid").innerHTML = vocabGrid(); } });
+document.addEventListener("keydown", (e) => {
+  const typing = /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "");
+  if (typing) return;
+  if (e.key === "[") { $("#sideBtn").click(); return; }
+  if (e.key === "Enter" && document.activeElement && document.activeElement.dataset.vword) { openWord(document.activeElement.dataset.vword); return; }
+  if (!RV || !$("#drawer").classList.contains("on")) return;
+  if (!RV.show && (e.key === " " || e.key === "Enter")) { e.preventDefault(); RV.show = true; showCard(); }
+  else if (RV.show && (e.key === "1" || e.key === "2")) rvGrade(e.key === "2");
+});
+$("#themeBtn").onclick = () => { theme = themes[(themes.indexOf(theme) + 1) % 3]; try { localStorage.setItem(KEY + "-theme", theme); } catch (e) {} applyTheme(); };
+applyTheme();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 240">
+<defs><g id="cl"><circle cx="-35" cy="8" r="26"/><circle cx="0" cy="-10" r="36"/><circle cx="35" cy="8" r="26"/><rect x="-61" y="6" width="122" height="28" rx="14"/></g></defs>
+<rect width="400" height="240" fill="#e6edf5"/>
+<g stroke="#3b82f6" stroke-width="3" stroke-linecap="round"><path d="M52 134l-6 16M72 140l-6 16M132 136l-6 16M152 132l-6 16M62 162l-5 12M142 160l-5 12"/></g>
+<use xlink:href="#cl" href="#cl" transform="translate(95 92)" fill="#475569"/>
+<polygon points="100,124 84,160 98,160 88,198 122,148 105,148 115,124" fill="#facc15"/>
+<g stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M172 104h26M190 96l8 8-8 8M300 108h22M314 100l8 8-8 8"/></g>
+<g stroke="#93c5fd" stroke-width="3" stroke-linecap="round"><path d="M232 134l-4 10M256 137l-4 10M276 134l-4 10"/></g>
+<use xlink:href="#cl" href="#cl" transform="translate(250 104) scale(.62)" fill="#94a3b8"/>
+<g stroke="#fbbf24" stroke-width="3" stroke-linecap="round"><path d="M368 62v-8M340 92h-8M348 72l-6-6M388 72l6-6"/></g>
+<circle cx="368" cy="92" r="18" fill="#fbbf24"/>
+<use xlink:href="#cl" href="#cl" transform="translate(352 114) scale(.36)" fill="#ffffff"/>
+</svg>
