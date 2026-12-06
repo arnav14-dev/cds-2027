@@ -302,6 +302,17 @@ ul.clean li { margin: 3px 0; }
   .vgrid { grid-template-columns: minmax(0, 1fr); }
   .nav-sub, .caret { display: none; }
   .nav-row > a { padding-right: 10px; }
+  /* phone header: one compact row of menu items that scrolls sideways */
+  .side { padding: 10px 12px 8px; gap: 6px; position: sticky; top: 0; z-index: 30; }
+  .brand { padding: 2px 4px; }
+  .brand b { font-size: 16px; }
+  .brand span { display: none; }
+  .nav { gap: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a, .nav-row { flex: none; white-space: nowrap; }
+  .nav a { padding: 6px 11px; gap: 7px; font-size: 15px; }
+  .nav a .ic { width: 16px; height: 16px; }
+  .reader iframe { height: 78vh; min-height: 480px; }
   .file-row { grid-template-columns: minmax(0, 1fr); }
   .file-row .fi { display: none; }
   .cols-3, .cols-4 { grid-template-columns: minmax(0, 1fr); }
