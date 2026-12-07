@@ -2,3 +2,4 @@
 brief.md
 archive/
 .DS_Store
+*.key.json

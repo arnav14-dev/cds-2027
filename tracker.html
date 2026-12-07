@@ -431,7 +431,7 @@ const ic = (k) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICON
 save();
 
 /* ---------- daily tasks: [kind, minutes, text, action] ---------- */
-const vocab = ["E", 20, "Vocab: 10 new words, and revise the last three days' words"];
+const vocab = ["E", 20, "Vocab: review the due cards, then send Claude 10 new words (“CDS Vocab: …”)", { view: "vocab" }];
 const PIB = { link: "https://pib.gov.in/" };
 function buildDay(w, dow) {
   const { n, m, g, e, sci } = w;
@@ -475,7 +475,16 @@ function finalDay(w, dow, s) {
   return [["R", 45, "Admit card printed, photo ID, black ballpoint pens, route to the centre checked"], ["R", 60, "Formula sheet one last time, then rest"]];
 }
 const holidayDay = (w) => [["M", 150, `Extra practice, timed: ${w.m}`, { practice: "m" }], ["G", 120, w.g, { learn: "g" }], ["E", 60, w.e, { practice: "e" }], ["C", 30, "Current affairs", PIB]];
+/* P.carry["YYYY-MM-DD"] = tasks Claude moved to that day. They go first, so the day's own task numbers never shift.
+   A carried task with action.unless = ["w0#3", "test:diag"] counts as done once any of those is ticked or marked. */
 function tasksFor(s) {
+  const r = baseTasks(s);
+  const c = r && !r.week0 && (P.carry || {})[s];
+  return c ? { ...r, list: [...c, ...r.list], carried: c.length } : r;
+}
+const autoDone = (t) => { const u = t && t[3] && t[3].unless; return !!u && u.some((k) => (k === "applied" ? !!(S.applied || G.applied) : k.startsWith("test:") ? !!R(k.slice(5)) : !!S.done[k])); };
+const isDone = (s, i, t) => !!S.done[taskId(s, i)] || autoDone(t);
+function baseTasks(s) {
   const w = weekOf(s);
   if (!w) return null;
   if (w.n === 0) return { week0: true, list: P.week0, w };
@@ -489,7 +498,7 @@ const taskId = (s, i) => (weekOf(s).n === 0 ? `w0#${i}` : `${s}#${i}`);
 function weekStats(w) {
   if (w.n === 0) { const t = P.week0.length; return [P.week0.filter((_, i) => S.done[`w0#${i}`]).length, t]; }
   let d = 0, t = 0;
-  for (let s = w.start; s <= w.end; s = addDays(s, 1)) { const r = tasksFor(s); if (!r) continue; r.list.forEach((_, i) => { t++; if (S.done[`${s}#${i}`]) d++; }); }
+  for (let s = w.start; s <= w.end; s = addDays(s, 1)) { const r = tasksFor(s); if (!r) continue; r.list.forEach((x, i) => { t++; if (isDone(s, i, x)) d++; }); }
   return [d, t];
 }
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
@@ -649,8 +658,8 @@ function taskList(s) {
   if (!r) return `<div class="empty">No plan for this day.</div>`;
   const wn = r.w.n;
   return `<ul class="tasks">${r.list.map((t, i) => {
-    const id = taskId(s, i), on = !!S.done[id];
-    return `<li class="task ${on ? "done" : ""}" data-week="${wn}"><input type="checkbox" data-done="${id}" ${on ? "checked" : ""} aria-label="Done"><span class="tag k-${t[0]}">${KIND[t[0]]}</span><span class="t">${esc(t[2])}</span><span class="min">${t[1]}m</span><span>${actionBtn(t[3])}</span></li>`;
+    const id = taskId(s, i), auto = autoDone(t), on = auto || !!S.done[id];
+    return `<li class="task ${on ? "done" : ""}" data-week="${wn}"><input type="checkbox" data-done="${id}" ${on ? "checked" : ""} ${auto ? 'disabled title="Already done earlier"' : ""} aria-label="Done"><span class="tag k-${t[0]}">${KIND[t[0]]}</span><span class="t">${esc(t[2])}${i < (r.carried || 0) ? ` <span class="pill warn">${auto ? "Done earlier" : "Carried over"}</span>` : ""}</span><span class="min">${t[1]}m</span><span>${actionBtn(t[3])}</span></li>`;
   }).join("")}</ul>`;
 }
 function moduleCard(w, s) {
@@ -672,11 +681,11 @@ function viewToday() {
     return `<div class="page-head"><div><h1>${before ? "The plan starts on 2 Dec 2026" : "The exam is done"}</h1><p>${before ? "Come back on the first day." : "Well done. Record your answers and wait for the result."}</p></div></div>`;
   }
   const ph = P.phases[w.p], r = tasksFor(TODAY);
-  const done = r.list.filter((_, i) => S.done[taskId(TODAY, i)]).length;
+  const done = r.list.filter((t, i) => (r.week0 ? S.done[taskId(TODAY, i)] : isDone(TODAY, i, t))).length;
   const mins = r.list.reduce((a, t) => a + t[1], 0);
   const [wd, wt] = weekStats(w);
   const pr = projections(), last = pr[pr.length - 1];
-  const next = P.tests.filter((t) => !R(t.id) && testDate(t) >= TODAY).sort((a, b) => testDate(a).localeCompare(testDate(b)))[0];
+  const next = P.tests.filter((t) => !R(t.id) && (testDate(t) >= TODAY || (G.ready || {})[t.id])).sort((a, b) => testDate(a).localeCompare(testDate(b)))[0];
   const dow = parse(TODAY).getDay();
   const applied = S.applied || G.applied;
   const toApply = daysBetween(TODAY, P.applyBy);
@@ -690,7 +699,7 @@ function viewToday() {
     <div class="card stat"><div class="k">Today</div><div class="v">${done}<small>/${r.list.length} tasks</small></div><div class="bar" style="margin-top:8px"><i style="width:${pct(done, r.list.length)}%"></i></div><div class="d">${Math.round(mins / 60 * 10) / 10} h planned${r.hol ? " · holiday plan" : ""}</div></div>
     <div class="card stat"><div class="k">This week</div><div class="v">${pct(wd, wt)}<small>%</small></div><div class="bar" style="margin-top:8px"><i style="width:${pct(wd, wt)}%"></i></div><div class="d">${wd} of ${wt} tasks</div></div>
     <div class="card stat"><div class="k">Projected score</div><div class="v">${last && last.proj != null ? last.proj.toFixed(0) : "—"}<small>/300</small></div><div class="d">${last && last.proj != null ? `Goal ${P.goal.total} · AFA cut-off ${P.cutoffs[2].score}` : "Appears after your first test"}</div></div>
-    <div class="card stat"><div class="k">Next test</div><div class="v" style="font-size:20px;margin-top:6px">${next ? esc(next.name) : "—"}</div><div class="d">${next ? `${nice(testDate(next))} · ${testDate(next) === TODAY ? "today" : `in ${daysBetween(TODAY, testDate(next))} days`}` : ""}</div>${next ? `<button class="btn sm primary" style="margin-top:8px" data-test="${next.id}">Open test</button>` : ""}</div>
+    <div class="card stat"><div class="k">Next test</div><div class="v" style="font-size:20px;margin-top:6px">${next ? esc(next.name) : "—"}</div><div class="d">${next ? `${nice(testDate(next))} · ${testDate(next) === TODAY ? "today" : testDate(next) < TODAY ? "overdue: take it when you can" : `in ${daysBetween(TODAY, testDate(next))} days`}` : ""}</div>${next ? `<button class="btn sm primary" style="margin-top:8px" data-test="${next.id}">Open test</button>` : ""}</div>
   </div>
   <div class="grid cols-2">
     <div class="card"><div class="card-h"><h2>${r.week0 ? "Week 0 checklist" : "Today's plan"}</h2><span class="sub">Tick as you go. Buttons open the lesson or the test.</span></div>${r.week0 ? week0List() : taskList(TODAY)}</div>
@@ -904,11 +913,21 @@ function openWeek(n) {
   }
   openDrawer(`<div class="crumbs">${range(w.start, w.end)} · ${esc(P.phases[w.p].name)} · ${d}/${t} tasks done</div><h2>Week ${n}</h2>`, body);
 }
+function openTasks() {
+  const cur = weekOf(TODAY), cut = (x) => (x.length > 60 ? x.slice(0, 57) + "…" : x);
+  if (!cur) return [];
+  if (cur.n === 0) return P.week0.filter((t, i) => !S.done[`w0#${i}`]).map((t) => cut(t[2]));
+  const out = [];
+  for (let s = cur.start; s < TODAY; s = addDays(s, 1)) { const r = tasksFor(s); if (r) r.list.forEach((t, i) => { if (!isDone(s, i, t)) out.push(`${nice(s)}: ${cut(t[2])}`); }); }
+  return out;
+}
 function openSync() {
   const lines = [`CDS Sync ${TODAY}`];
   lines.push(`Applied: ${S.applied || G.applied ? "yes" : "not yet"}`);
   const cur = weekOf(TODAY);
   lines.push(`Tasks done: ${P.weeks.filter((w) => !cur || w.n <= cur.n).map((w) => { const [d, t] = weekStats(w); return `W${w.n} ${d}/${t}`; }).join(", ")}`);
+  const open = openTasks();
+  if (open.length) lines.push(`Not done yet: ${open.slice(0, 12).join("; ")}${open.length > 12 ? `; and ${open.length - 12} more` : ""}`);
   const mods = Object.entries(S.mod).filter(([, v]) => v).map(([k, v]) => `${k} ${["", "learning", "done"][v]}`);
   if (mods.length) lines.push(`Modules: ${mods.join(", ")}`);
   const syl = Object.entries(S.syl).filter(([, v]) => v).map(([k, v]) => { const [p, i] = k.split("#"); return `${P.syllabus[p][i]} (${["", "learning", "confident"][v]})`; });

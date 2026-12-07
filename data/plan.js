@@ -12,7 +12,7 @@ window.CDS_PLAN = {
   ],
 
   phases: [
-    { id: 0, name: "Set-up", dates: "2–6 Dec", weeks: [0], goal: "Apply, gather your material, and measure where you start.", check: "Diagnostic test · Sat 5 Dec" },
+    { id: 0, name: "Set-up", dates: "2–6 Dec", weeks: [0], goal: "Apply, gather your material, and measure where you start.", check: "Diagnostic test · Mon 7 Dec" },
     { id: 1, name: "Refresher", dates: "7–27 Dec", weeks: [1, 2, 3], goal: "Wake up what you once knew in all three subjects: NCERT level, broad and fast, no depth yet.", check: "Refresher test · Sun 27 Dec · target 55%" },
     { id: 2, name: "Build", dates: "28 Dec – 21 Feb", weeks: [4, 5, 6, 7, 8, 9, 10, 11], goal: "Learn every syllabus topic properly, and practise its past-paper questions in the same week.", check: "Mid test · Sun 24 Jan · CDS I 2026 papers · 20–21 Feb (110+/300)" },
     { id: 3, name: "Practice", dates: "22 Feb – 28 Mar", weeks: [12, 13, 14, 15, 16], goal: "A full mock every weekend. Weekdays go to your weakest topics, timed.", check: "Exam-day simulation 1 · Sat 20 Mar (140+)" },
@@ -25,7 +25,7 @@ window.CDS_PLAN = {
     { n: 0, start: "2026-12-02", end: "2026-12-06", p: 0, test: "diag",
       m: "Speed basics: tables 1–25, squares 1–30, cubes 1–15, fraction ↔ percent",
       g: "Read the GK syllabus; skim Pathfinder's GK chapters; pick a current-affairs source",
-      sci: "", e: "Start the vocab notebook: 10 words a day",
+      sci: "", e: "Vocabulary page: review the due cards daily; 10 new words a day",
       read: { m: "Your notes in Notes → Maths: the Speed basics sheet (lesson + 10-minute drill)", g: "Pathfinder: contents pages of History, Geography, Polity, Science", e: "Any word source: past-paper synonym/antonym lists or a vocab app" } },
     { n: 1, start: "2026-12-07", end: "2026-12-13", p: 1, test: "w1",
       m: "Number basics: BODMAS, fractions and decimals, divisibility rules, HCF and LCM",
@@ -98,17 +98,37 @@ window.CDS_PLAN = {
     ["R", 20, "Check the age, marital-status and degree rules for IMA, INA and AFA in the CDS I 2027 notice", { link: "https://upsc.gov.in/" }],
     ["R", 40, "Apply for IMA, INA and AFA and set your order of preference: before Tue 22 Dec", { link: "https://upsconline.nic.in/" }],
     ["R", 15, "Decide on books (Resources page)", { view: "resources" }],
-    ["E", 20, "Start the vocab notebook: 10 words a day from today"],
+    ["E", 20, "Vocabulary: review the 10 starter cards, then send Claude 10 new words a day (“CDS Vocab: …”)", { view: "vocab" }],
     ["M", 60, "Speed basics: tables 1–25, squares 1–30, cubes 1–15", { learn: "m" }],
     ["M", 30, "Fraction ↔ percent by heart: 1/2 to 1/20 (1/8 = 12.5%, 1/12 = 8.33%…)", { learn: "m" }],
-    ["T", 60, "Sat 5 Dec: Diagnostic test (25 Maths · 25 GK · 20 English, 60 min)", { test: "diag" }],
-    ["R", 60, "Sun 6 Dec: go through the diagnostic with Claude and fix the starting weak areas"],
+    ["T", 60, "Diagnostic test (25 Maths, 25 GK, 20 English; 60 min). Moved to Mon 7 Dec; the paper is ready", { test: "diag" }],
+    ["R", 60, "Send your answers (“CDS Check diag: …”); go through the marking with Claude", { test: "diag" }],
     ["C", 10, "Pick one current-affairs source; 10 minutes every day from now", { link: "https://pib.gov.in/" }],
   ],
 
+  /* Work Claude moved to a later day, keyed by date. These tasks show first on that day, marked "Carried over".
+     action.unless = ids that already cover it ("w0#3" = a Week 0 tick, "test:diag" = a marked test, "applied"): then it shows as done. */
+  carry: {
+    "2026-12-07": [
+      ["T", 60, "Diagnostic test, moved from Week 0 (60 min, one sitting). Skip today's GK reading to make room", { test: "diag", unless: ["w0#8", "test:diag"] }],
+    ],
+    "2026-12-08": [
+      ["R", 45, "Apply for CDS I 2027: One-Time Registration, check the age and degree rules, fill the form for IMA, INA and AFA, pay, submit. Closes Tue 22 Dec", { link: "https://upsconline.nic.in/", unless: ["w0#3", "applied"] }],
+      ["M", 10, "Speed warm-up: squares 11–30, cubes 1–15, fraction ↔ percent, from memory", { view: "notes/maths/m0-speed-basics" }],
+    ],
+    "2026-12-09": [["M", 10, "Speed warm-up: squares 11–30, cubes 1–15, fraction ↔ percent, from memory", { view: "notes/maths/m0-speed-basics" }]],
+    "2026-12-10": [["M", 10, "Speed warm-up: squares 11–30, cubes 1–15, fraction ↔ percent, from memory", { view: "notes/maths/m0-speed-basics" }]],
+    "2026-12-11": [["M", 10, "Speed warm-up: squares 11–30, cubes 1–15, fraction ↔ percent, from memory", { view: "notes/maths/m0-speed-basics" }]],
+    "2026-12-12": [
+      ["M", 15, "Retake the 54-question speed drill (10 min). Send “CDS Practice Week 0 Maths: score, time, missed numbers”", { view: "notes/maths/m0-speed-basics" }],
+      ["R", 15, "Decide on books (Resources page)", { view: "resources", unless: ["w0#4"] }],
+      ["C", 10, "Pick one current-affairs source; 10 minutes a day from now", { link: "https://pib.gov.in/", unless: ["w0#10"] }],
+    ],
+  },
+
   /* kind: claude = Claude makes the PDF · upsc = real UPSC paper · mock = full-length mock · exam */
   tests: [
-    { id: "diag", name: "Diagnostic", date: "2026-12-05", kind: "claude", counts: { maths: 25, gk: 25, eng: 20 }, mins: 60, target: null, targetText: "Baseline",
+    { id: "diag", name: "Diagnostic", date: "2026-12-07", kind: "claude", counts: { maths: 25, gk: 25, eng: 20 }, mins: 60, target: null, targetText: "Baseline",
       topics: "Maths: Class 8–10 arithmetic (percent, ratio, profit/loss, interest, time-work, speed), algebra basics, geometry and mensuration basics, trigonometric ratios. GK: Indian history, geography, polity, economy, physics, chemistry, biology, current affairs (one of each at least). English: spotting errors, sentence improvement, synonyms, antonyms, fill in the blanks, ordering of sentences (PQRS), one short comprehension." },
     { id: "w1", name: "Week 1 quiz", week: 1, kind: "claude", counts: { maths: 15, gk: 15, eng: 10 }, mins: 40, target: 60 },
     { id: "w2", name: "Week 2 quiz", week: 2, kind: "claude", counts: { maths: 15, gk: 15, eng: 10 }, mins: 40, target: 60 },
